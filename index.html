@@ -332,6 +332,14 @@ input,select,textarea{font-size:16px!important}
 #lkAdmin{width:100%;max-width:340px;margin-top:22px}#lkAdmin[hidden]{display:none}
 #lkAdmin .field{--k:rgb(var(--r));border-color:rgba(var(--r),.4);text-align:center;letter-spacing:.12em}
 #lkAdmin .wide{background:rgb(var(--r));color:#fff;border:0}
+html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
+.pb,.wxs,.subs,#cardv,.dsb,.scres,#chat{touch-action:pan-y}
+.hrs,.chips,.slides,.swatches{touch-action:pan-x pan-y}
+@media (orientation:landscape) and (max-height:560px) and (hover:none) and (pointer:coarse){
+ .app{position:fixed;top:0;left:0;margin:0;max-width:none;width:100vh;height:100vw;transform-origin:0 0;transform:translateY(100vh) rotate(-90deg)}
+ .app.rotR{transform:translateX(100vw) rotate(90deg)}
+ .layer,.panel,#login,#lock,#upd,#onb,#inst,#scan{padding-top:calc(max(env(safe-area-inset-left),env(safe-area-inset-right)) + 12px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)!important}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
@@ -1297,7 +1305,7 @@ if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classLi
 else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.3.1';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
@@ -1338,18 +1346,17 @@ setTimeout(checkUpdate,1800);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updChecked>15*60000)checkUpdate();});
 
 /* ---------- Hochformat behalten ---------- */
-function orient(){const app=$('#app'),vw=innerWidth,vh=innerHeight;const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
- let a=typeof window.orientation==='number'?window.orientation:(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:0);if(a===270)a=-90;
- const keys=['position','top','left','margin','maxWidth','width','height','transformOrigin','transform'];
- if(touch&&vw>vh&&Math.min(vw,vh)<560&&(a===90||a===-90)){Object.assign(app.style,{position:'fixed',top:'0',left:'0',margin:'0',maxWidth:'none',width:vh+'px',height:vw+'px',transformOrigin:'0 0',transform:a===90?`translateY(${vh}px) rotate(-90deg)`:`translateX(${vw}px) rotate(90deg)`});}
- else keys.forEach(k=>app.style[k]='');
- requestAnimationFrame(size);}
-addEventListener('resize',orient);addEventListener('orientationchange',()=>setTimeout(orient,120));
-try{screen.orientation&&screen.orientation.addEventListener('change',()=>setTimeout(orient,120))}catch(e){}
+function orient(){const app=$('#app');let a=typeof window.orientation==='number'?window.orientation:(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:0);
+ app.classList.toggle('rotR',a===-90||a===270);['position','top','left','margin','maxWidth','width','height','transformOrigin','transform'].forEach(k=>app.style[k]='');requestAnimationFrame(size);}
+addEventListener('resize',orient);addEventListener('orientationchange',orient);
+try{screen.orientation&&screen.orientation.addEventListener('change',orient)}catch(e){}
 
 /* ---------- Kein Zoom ---------- */
-['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
-document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+const noZoom=e=>{e.preventDefault();};
+['gesturestart','gesturechange','gestureend'].forEach(ev=>{document.addEventListener(ev,noZoom,{passive:false});window.addEventListener(ev,noZoom,{passive:false});});
+document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false,capture:true});
+document.addEventListener('touchmove',e=>{if((e.touches&&e.touches.length>1)||(typeof e.scale==='number'&&e.scale!==1))e.preventDefault();},{passive:false,capture:true});
+let lastTouchEnd=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouchEnd<320&&!e.target.closest('input,textarea,select,[contenteditable]'))e.preventDefault();lastTouchEnd=n;},{passive:false,capture:true});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 applyTheme();applyBg();fillVoices();render();orient();
 }
