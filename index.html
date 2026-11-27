@@ -304,6 +304,34 @@ input,select,textarea{font-size:16px!important}
 .updh{font:600 clamp(24px,7vw,30px)/1.15 var(--hud);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:8px 0 6px}
 .updn{margin:14px 0 18px;padding-left:18px;color:#b9d3df;font-size:15px;line-height:1.5}.updn li{margin-bottom:4px}
 #upd .wide{margin-top:10px}
+#login,#lock{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(rgba(3,7,10,.35),rgba(3,7,10,.97) 45%)}
+#login[hidden],#lock[hidden]{display:none}
+.lgh{font:600 clamp(26px,8vw,32px)/1.1 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:6px 0 4px}
+#login .field{margin-top:6px}
+.pwrow{position:relative}.pwrow .field{padding-right:52px}
+.pweye{position:absolute;right:4px;top:9px;width:44px;height:44px;display:grid;place-items:center;color:var(--mut)}
+.lgerr{min-height:22px;margin-top:10px;font-size:14px;color:#ff6b6b}
+.tries{display:flex;gap:6px;margin-top:12px}.tries i{flex:1;height:4px;background:rgb(var(--c));transition:background .3s}.tries i.x{background:#ff4d4d}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#lock{--r:255,70,70;justify-content:center;align-items:center;text-align:center;background:radial-gradient(80% 60% at 50% 40%,rgba(90,10,14,.55),rgba(3,7,10,.98) 70%)}
+#lock::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,60,60,.05) 0 2px,transparent 2px 5px);pointer-events:none}
+.lkring{width:min(62vw,240px);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.lkring svg.r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.lkring .pad{width:34%;color:rgb(var(--r));filter:drop-shadow(0 0 14px rgb(var(--r)))}
+.lkring .pad .sh{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#lock.anim .pad{animation:padin .9s cubic-bezier(.3,1.4,.5,1)}
+#lock.anim .pad .sh{animation:shclose .9s .35s both}
+@keyframes padin{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.9);opacity:1}100%{transform:scale(1)}}
+@keyframes shclose{from{transform:translateY(-6px)}to{transform:none}}
+.lkpulse{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(var(--r),.6);animation:lkp 2s ease-out infinite}
+@keyframes lkp{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.lkt{font:500 clamp(44px,15vw,64px)/1 var(--hud);color:#fff;letter-spacing:.06em;margin-top:22px;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(var(--r),.8)}
+.lkh{font:600 15px var(--hud);letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--r));margin-top:18px}
+.lks{font-size:15px;color:#e0b8b8;max-width:30ch;margin:10px auto 0;line-height:1.5}
+#lkAdmin{width:100%;max-width:340px;margin-top:22px}#lkAdmin[hidden]{display:none}
+#lkAdmin .field{--k:rgb(var(--r));border-color:rgba(var(--r),.4);text-align:center;letter-spacing:.12em}
+#lkAdmin .wide{background:rgb(var(--r));color:#fff;border:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
@@ -374,6 +402,7 @@ input,select,textarea{font-size:16px!important}
     <label class="l hud" for="sKey">Anthropic API-Schlüssel</label><input class="field brk" id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off">
     <div class="tip brk">Der Schlüssel macht Vela außerhalb von Claude zur echten KI. Du bekommst ihn unter console.anthropic.com. Er bleibt nur auf diesem Gerät gespeichert.</div>
     <button class="wide fill" id="sDone">Speichern</button>
+    <button class="wide brk" id="sLogout">Abmelden</button>
     <button class="wide brk" id="sReset">Tour und Installation neu starten</button>
   </div></div>
 
@@ -418,6 +447,16 @@ input,select,textarea{font-size:16px!important}
   <ol class="ilist" id="ilist"></ol>
   <button class="wide fill" id="launch" hidden>Vela starten</button>
 </div>
+<div id="login" hidden><form id="lgForm" autocomplete="off">
+  <div class="hud" style="color:rgb(var(--c))">Anmeldung</div><h3 class="lgh">Wer bist du?</h3><div class="csub">Dein Name, damit Vela weiß, wie er dich ansprechen soll, und das Zugangspasswort.</div>
+  <label class="l hud" for="lgName">Dein Name</label><input class="field brk" id="lgName" maxlength="30" placeholder="Vorname" autocapitalize="words">
+  <label class="l hud" for="lgPw">Passwort</label><div class="pwrow"><input class="field brk" id="lgPw" type="password" placeholder="Passwort" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="pweye" id="lgEye" aria-label="Passwort zeigen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div class="tries" id="lgTries"></div><div class="lgerr" id="lgErr" role="alert"></div>
+  <button class="wide fill" style="margin-top:8px">Anmelden</button></form></div>
+<div id="lock" hidden><div class="lkring"><span class="lkpulse"></span><svg class="r" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,70,70,.18)" stroke-width="3"/><circle id="lkArc" cx="50" cy="50" r="46" fill="none" stroke="rgb(255,70,70)" stroke-width="3" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+  <svg class="pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="sh" d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.5" y="11" width="15" height="10" rx="2"/><path d="M12 15v2.5"/></svg></div>
+  <div class="lkh" id="lkHead">Gesperrt</div><div class="lkt" id="lkTime">10:00</div><div class="lks" id="lkSub"></div>
+  <form id="lkAdmin" hidden autocomplete="off"><input class="field brk" id="lkCode" placeholder="Freigabe-Code" autocapitalize="characters" spellcheck="false"><button class="wide" style="margin-top:10px">Freigeben</button></form></div>
 <div id="upd" hidden>
   <div id="updAsk"><div class="hud" style="color:rgb(var(--c))">Update verfügbar</div><h3 class="updh">Neue Version von Vela</h3><div class="csub" id="updV"></div><ul class="updn" id="updNotes"></ul>
     <button class="wide fill" id="updGo">Update installieren</button><button class="wide brk" id="updLater">Später</button></div>
@@ -759,6 +798,7 @@ document.addEventListener('click',e=>{
  const f=e.target.closest('#seg button');if(f){S.filter=f.dataset.f;save();render()}});
 $('#add').addEventListener('submit',e=>{e.preventDefault();const v=$('#addIn').value.trim();if(!v)return;$('#addIn').value='';S.tasks.unshift({id:Date.now(),title:v.slice(0,140),due:'',prio:'normal',done:false});S.filter='offen';SFX.ok();save();render();});
 $('#clear').onclick=()=>{S.msgs=[];save();render();toast('Protokoll gelöscht.')};
+$('#sLogout').onclick=()=>{store();S.loggedIn=false;save();closeAll();hush();showLogin();};
 $('#sReset').onclick=()=>{store();S.onboarded=0;S.shopSeen=0;save();location.reload();};
 $('#sDone').onclick=()=>{store();closeAll();toast('Gespeichert.')};
 $('#sVoice').onchange=()=>{S.voice=$('#sVoice').value;$('#elCustom').hidden=S.voice!=='el:custom';save();voiceStatus();if(S.voice==='thorsten'&&!framed)loadThorsten();};
@@ -1188,6 +1228,49 @@ document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{plan=b.dataset.plan
 $('#buy').onclick=()=>{if(S.premium)return;toast('Die Bezahlung ist noch nicht freigeschaltet. Es wurde nichts berechnet.',5000);};
 $('#later').onclick=()=>{closeAll();preview=S.premium?S.theme:'eis';};
 
+/* ---------- Anmeldung und Sperre ---------- */
+const PW_HASH='9a1994d455776a47f25ec89b0bdb2796b295c2277e202bc340cc025820627dc4';
+const ADMIN_HASH='9f712b0127073fffb5ecdb450799cdb4e4642695c9212f73b77ac27feb77e9fe';
+const LOCK_MIN=[10,20];
+async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){return '';}}
+if(!S.lock)S.lock={fails:0,stage:0,until:0,perm:false};
+let afterLogin=null,lkIv=null;
+function triesLeft(){return Math.max(0,3-S.lock.fails);}
+function renderTries(){$('#lgTries').innerHTML=[0,1,2].map(i=>`<i class="${i<S.lock.fails?'x':''}"></i>`).join('');}
+function showLogin(next){afterLogin=next||null;$('#app').classList.add('setup');$('#boot').hidden=true;
+ if(isLocked()){showLock(false);return;}
+ $('#login').hidden=false;$('#lgName').value=S.user||'';$('#lgPw').value='';$('#lgErr').textContent=S.lock.stage>0?`Achtung: Nach 3 weiteren Fehlversuchen ${S.lock.stage>=2?'wirst du dauerhaft gesperrt':'wirst du für '+LOCK_MIN[S.lock.stage]+' Minuten gesperrt'}.`:'';renderTries();
+ setTimeout(()=>{(S.user?$('#lgPw'):$('#lgName')).focus()},350);}
+function isLocked(){return S.lock.perm||S.lock.until>Date.now();}
+async function tryLogin(e){e.preventDefault();unlock();const name=$('#lgName').value.trim(),pw=$('#lgPw').value;
+ if(name.length<2){$('#lgErr').textContent='Bitte gib deinen Namen ein.';shakeEl($('#lgName'));return;}
+ if(isLocked()){showLock(false);return;}
+ const ok=(await sha(pw))===PW_HASH;
+ if(ok){S.lock={fails:0,stage:0,until:0,perm:false};S.user=name;S.loggedIn=true;save();SFX.done();emblem('done');$('#login').hidden=true;
+  const n=afterLogin;afterLogin=null;toast('Willkommen, '+name+'.');if(n)n();else{$('#app').classList.remove('setup');goStart();}return;}
+ S.lock.fails++;SFX.err();shakeEl($('#lgPw'));$('#lgPw').value='';
+ if(S.lock.fails>=3){S.lock.fails=0;if(S.lock.stage>=2){S.lock.perm=true;}else{S.lock.until=Date.now()+LOCK_MIN[S.lock.stage]*60000;S.lock.stage++;}save();$('#login').hidden=true;showLock(true);return;}
+ save();renderTries();const l=triesLeft();$('#lgErr').textContent=`Falsches Passwort. Noch ${l} ${l===1?'Versuch':'Versuche'}.`;}
+function shakeEl(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+function alarm(){if(!sfxOk())return;const t=actx.currentTime;[0,.28,.56].forEach(d=>{tone(440,t+d,.22,.07,'sawtooth',220);});tone(110,t,1.6,.12,'sine',55);}
+function showLock(fresh){const L=$('#lock');$('#app').classList.add('setup');$('#login').hidden=true;$('#boot').hidden=true;L.hidden=false;
+ if(fresh){L.classList.remove('anim');void L.offsetWidth;L.classList.add('anim');alarm();}
+ const perm=S.lock.perm;$('#lkAdmin').hidden=!perm;$('#lkTime').hidden=perm;
+ $('#lkHead').textContent=perm?'Dauerhaft gesperrt':'Gesperrt';
+ $('#lkSub').textContent=perm?'Zu viele falsche Passwörter. Nur der Besitzer von Vela kann dich mit dem Freigabe-Code entsperren.':`Zu viele falsche Passwörter. Danach hast du 3 neue Versuche.${S.lock.stage>=2?' Weitere Fehler sperren dich dauerhaft.':''}`;
+ const ring=$('#lkArc'),total=(LOCK_MIN[S.lock.stage-1]||10)*60000;clearInterval(lkIv);
+ const tick=()=>{if(S.lock.perm){ring.style.strokeDashoffset=0;return;}const left=S.lock.until-Date.now();
+  if(left<=0){clearInterval(lkIv);S.lock.until=0;save();L.hidden=true;SFX.ok();showLogin(afterLogin);$('#lgErr').textContent='Sperre abgelaufen. Du hast 3 neue Versuche.';return;}
+  const s=Math.ceil(left/1000);$('#lkTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');ring.style.strokeDashoffset=(1-left/total)*289;};
+ tick();if(!perm)lkIv=setInterval(tick,250);}
+async function adminUnlock(e){e.preventDefault();const c=$('#lkCode').value.trim().toUpperCase();
+ if((await sha(c))===ADMIN_HASH){S.lock={fails:0,stage:0,until:0,perm:false};save();$('#lkCode').value='';SFX.done();$('#lock').hidden=true;showLogin(afterLogin);$('#lgErr').textContent='Freigegeben. Melde dich jetzt an.';}
+ else{SFX.err();shakeEl($('#lkCode'));$('#lkCode').value='';}}
+$('#lgForm').addEventListener('submit',tryLogin);
+$('#lkAdmin').addEventListener('submit',adminUnlock);
+$('#lgEye').onclick=()=>{const p=$('#lgPw');p.type=p.type==='password'?'text':'password';};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#lock').hidden)showLock(false);});
+
 /* ---------- Erster Start: Tour und Installation ---------- */
 const sl=$('#slides'),dots=[...document.querySelectorAll('#dots i')],NS=dots.length;
 const idx=()=>Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));
@@ -1221,15 +1304,16 @@ async function install(){installing=true;$('#onb').hidden=true;$('#inst').hidden
    await new Promise(r=>{const st=()=>{const k=Math.min(1,(performance.now()-t1)/rest);setP(done+w*(from+(1-from)*k*.999));if(k<1)setTimeout(st,120);else r()};st();});}
   clearInterval(iv);done+=w;setP(done);li.className='ok';li.querySelector('b').textContent=res;if(i===2&&!S.shopSeen){S.shopSeen=1;save();openShop();}}
  clearInterval(tipIv);installing=false;$('#shint').hidden=true;$('#istep').textContent='Installation abgeschlossen';blip(true);S.onboarded=1;save();voiceStatus();$('#launch').hidden=false;}
-$('#launch').onclick=()=>{buildP=null;$('#app').classList.remove('setup');$('#inst').hidden=true;$('#boot').hidden=true;goStart();};
+$('#launch').onclick=()=>{buildP=null;$('#inst').hidden=true;$('#boot').hidden=true;showLogin(()=>{$('#app').classList.remove('setup');goStart();});};
 if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classList.add('setup');onSlide();}
+else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
-async function checkUpdate(){if(!S.onboarded||updBusy)return;updChecked=Date.now();
+async function checkUpdate(){if(!S.onboarded||!S.loggedIn||updBusy)return;updChecked=Date.now();
  if(!S.lastVer){S.lastVer=APP_VERSION;save();}
  let rv=null;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)rv=await r.json();}catch(e){}
  if(rv&&rv.version&&vNewer(rv.version,APP_VERSION)){updRemote=rv;showUpd();return;}
