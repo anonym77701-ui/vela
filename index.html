@@ -615,9 +615,18 @@ function score(v){const order=[/yannick/i,/martin/i,/markus|viktor|thorsten|tors
 const EL=[['onwK4e9ZLuTAKqWW03F9','Daniel','tief, ruhig, britischer Bordcomputer'],['JBFqnCBsd6RMkjVDRZzb','George','warm, souverän'],['nPczCjzI2devNBz1zQrb','Brian','tief, sonor'],['pNInz6obpgDQGcFmaJgB','Adam','kräftig, klar']];
 const elId=()=>S.voice==='el:custom'?(S.elVoice||'').trim():S.voice.slice(3);
 let piper=null,piperState='idle',piperProg=0;const THORSTEN='de_DE-thorsten-medium';
+let piperW=null,piperReq=0;const piperCb={};
+function piperWorker(){if(piperW)return piperW;
+ const src=`let tts=null;self.onmessage=async e=>{const d=e.data;try{if(!tts)tts=await import('https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web/+esm');
+ if(d.type==='load'){await tts.download(d.voice,p=>{if(p&&p.total)self.postMessage({type:'prog',id:d.id,v:p.loaded/p.total});});self.postMessage({type:'ok',id:d.id});}
+ else{const wav=await tts.predict({text:d.text,voiceId:d.voice});self.postMessage({type:'ok',id:d.id,blob:wav});}}catch(err){self.postMessage({type:'err',id:d.id,msg:String(err&&err.message||err)});}};`;
+ piperW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})),{type:'module'});
+ piperW.onmessage=e=>{const d=e.data,cb=piperCb[d.id];if(!cb)return;if(d.type==='prog'){cb.prog&&cb.prog(d.v);return;}delete piperCb[d.id];d.type==='ok'?cb.res(d.blob):cb.rej(new Error(d.msg));};
+ piperW.onerror=()=>{Object.keys(piperCb).forEach(k=>{piperCb[k].rej(new Error('worker'));delete piperCb[k];});piperState='error';voiceStatus();};
+ return piperW;}
+function piperCall(msg,prog){return new Promise((res,rej)=>{const id=++piperReq;piperCb[id]={res,rej,prog};piperWorker().postMessage({...msg,id});});}
 async function loadThorsten(){if(piper)return piper;if(piperState==='loading'||piperState==='error')return null;piperState='loading';voiceStatus();
- try{const m=await import('https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web/+esm');
-  await m.download(THORSTEN,p=>{if(p&&p.total){piperProg=p.loaded/p.total;voiceStatus()}});piper=m;piperState='ready';}
+ try{await piperCall({type:'load',voice:THORSTEN},v=>{piperProg=v;voiceStatus();});piper={predict:o=>piperCall({type:'say',text:o.text,voice:o.voiceId})};piperState='ready';}
  catch(e){piperState='error';}voiceStatus();return piper;}
 let elErr='';
 function voiceLabel(){if(S.voice.startsWith('el:'))return S.elKey?(EL.find(v=>v[0]===elId())||['','Eigene'])[1]:'Kein Schlüssel';
@@ -755,7 +764,19 @@ async function viaSample(text){let out='';
   tools:activeTools().map(t=>({name:t.name,description:t.description,inputSchema:t.schema,execute:t.run})),onText:({text:t})=>{if(t&&t!=='Thinking...'){out=t;showReply(t,true)}}});
  return (r&&r.text)||out;}
 function typeOut(t){return new Promise(res=>{let k=0;const step=()=>{k+=3;showReply(t.slice(0,k),k<t.length);if(k<t.length)setTimeout(step,16);else res()};step();});}
+function localIntent(t){const s=t.toLowerCase();let m;
+ if((m=s.match(/timer\s*(?:für|auf|von)?\s*(\d+(?:[.,]\d+)?)\s*(sek|s\b|min|m\b|std|stunde|h\b)/)) || (m=s.match(/(\d+(?:[.,]\d+)?)\s*(sek|min|std|stunde)\w*\s*timer/))){
+  const n=parseFloat(m[1].replace(',','.')),u=m[2];const sec=Math.round(n*(/^s/.test(u)?1:/^(std|stunde|h)/.test(u)?3600:60));
+  return {tool:'timer_starten',input:{sekunden:sec,name:'Timer'},text:`Timer läuft: ${n} ${/^s/.test(u)?'Sekunden':/^(std|stunde|h)/.test(u)?(n===1?'Stunde':'Stunden'):(n===1?'Minute':'Minuten')}.`};}
+ if(/timer (stoppen|stop|aus|beenden)|stopp? den timer/.test(s))return {tool:'timer_stoppen',input:{},text:'Timer gestoppt.'};
+ if(/(wirf|werf|wurf).*(münze|muenze)|münzwurf|kopf oder zahl/.test(s))return {tool:'zufall',input:{art:'muenze'},fmt:r=>`${r.ergebnis}.`};
+ if(/würfel|wuerfel/.test(s)){const n=(s.match(/(\d|zwei|drei)\s*würfel/)||[])[1];const k={zwei:2,drei:3}[n]||parseInt(n)||1;return {tool:'zufall',input:{art:'wuerfel',anzahl:k},fmt:r=>r.wuerfe.length>1?`${r.wuerfe.join(' und ')}, zusammen ${r.summe}.`:`Eine ${r.wuerfe[0]}.`};}
+ return null;}
+async function askLocal(text,li){S.msgs.push({r:'u',t:text});save();busy=true;$('#said').textContent=text;showReply('',true);setMode('think');topicStart(text);let out;
+ try{const tl=TOOLS.find(x=>x.name===li.tool);const r=await tl.run(li.input);out=li.fmt?li.fmt(r):li.text;}catch(e){out=e.message||'Das hat nicht geklappt.';SFX.err();}
+ S.msgs.push({r:'a',t:out});save();busy=false;setMode('idle');say(out);await typeOut(out);render();}
 async function ask(text){text=text.trim();if(!text||busy)return;unlock();hush();closeAll();
+ {const li=localIntent(text);if(li){askLocal(text,li);return;}}
  S.msgs.push({r:'u',t:text});save();busy=true;$('#said').textContent=text;showReply('',true);setMode('think');topicStart(text);
  if(S.voice==='thorsten'&&!framed)loadThorsten();
  let out='';
@@ -1306,7 +1327,7 @@ if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classLi
 else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.3.2';
+const APP_VERSION='1.3.3';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;var updActive=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
