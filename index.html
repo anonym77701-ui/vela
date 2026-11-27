@@ -299,6 +299,11 @@ input,select,textarea{font-size:16px!important}
 #scan.done .scl,#scan.done .scg{display:none}
 .scres{max-height:42%;overflow-y:auto;padding:14px 16px;font-size:16px;line-height:1.55}
 .scres .hud{margin-bottom:6px;color:rgb(var(--c))}
+#upd{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(rgba(3,7,10,.82),rgba(3,7,10,.99) 42%)}
+#upd[hidden],#updAsk[hidden],#updRun[hidden]{display:none}
+.updh{font:600 clamp(24px,7vw,30px)/1.15 var(--hud);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:8px 0 6px}
+.updn{margin:14px 0 18px;padding-left:18px;color:#b9d3df;font-size:15px;line-height:1.5}.updn li{margin-bottom:4px}
+#upd .wide{margin-top:10px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
@@ -412,6 +417,11 @@ input,select,textarea{font-size:16px!important}
   <div class="itip" id="itip"></div>
   <ol class="ilist" id="ilist"></ol>
   <button class="wide fill" id="launch" hidden>Vela starten</button>
+</div>
+<div id="upd" hidden>
+  <div id="updAsk"><div class="hud" style="color:rgb(var(--c))">Update verfügbar</div><h3 class="updh">Neue Version von Vela</h3><div class="csub" id="updV"></div><ul class="updn" id="updNotes"></ul>
+    <button class="wide fill" id="updGo">Update installieren</button><button class="wide brk" id="updLater">Später</button></div>
+  <div id="updRun" hidden><div class="ih"><h3>Update</h3><div class="pct" id="updPct">0 %</div></div><div class="pbar"><i id="updFill"></i></div><div class="istep" id="updStep">Vorbereitung</div><ol class="ilist" id="updList"></ol><button class="wide fill" id="updDone" hidden>Weiter</button></div>
 </div>
 <div id="boot"><pre id="bootLog"></pre><button class="wide fill" id="go">System aktivieren</button></div>
 </div>
@@ -1213,6 +1223,47 @@ async function install(){installing=true;$('#onb').hidden=true;$('#inst').hidden
  clearInterval(tipIv);installing=false;$('#shint').hidden=true;$('#istep').textContent='Installation abgeschlossen';blip(true);S.onboarded=1;save();voiceStatus();$('#launch').hidden=false;}
 $('#launch').onclick=()=>{buildP=null;$('#app').classList.remove('setup');$('#inst').hidden=true;$('#boot').hidden=true;goStart();};
 if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classList.add('setup');onSlide();}
+
+/* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
+const APP_VERSION='1.1.0';
+const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
+let updRemote=null,updChecked=0,updBusy=false;
+const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
+async function checkUpdate(){if(!S.onboarded||updBusy)return;updChecked=Date.now();
+ if(!S.lastVer){S.lastVer=APP_VERSION;save();}
+ let rv=null;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)rv=await r.json();}catch(e){}
+ if(rv&&rv.version&&vNewer(rv.version,APP_VERSION)){updRemote=rv;showUpd();return;}
+ if(vNewer(APP_VERSION,S.lastVer)){updRemote=rv&&rv.version===APP_VERSION?rv:{version:APP_VERSION,notes:[]};showUpd();}}
+function showUpd(){const u=$('#upd'),rv=updRemote;$('#updV').textContent=`Version ${S.lastVer||APP_VERSION} auf ${rv.version}`;
+ $('#updNotes').innerHTML=(rv.notes||[]).slice(0,8).map(n=>`<li>${esc(n)}</li>`).join('')||'<li>Verbesserungen und Fehlerbehebungen</li>';
+ $('#updAsk').hidden=false;$('#updRun').hidden=true;u.hidden=false;SFX.open();emblem('brief');}
+async function dl(url,on){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw new Error(`Die Datei ${url} ist nicht erreichbar (${r.status}).`);
+ const len=+r.headers.get('content-length')||0;if(!r.body||!r.body.getReader){const b=new Uint8Array(await r.arrayBuffer());on(b.length,len||b.length);return b;}
+ const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;on(got,len);}
+ const out=new Uint8Array(got);let o=0;for(const p of parts){out.set(p,o);o+=p.length;}return out;}
+async function installUpd(){if(updBusy)return;updBusy=true;unlock();$('#updAsk').hidden=true;$('#updRun').hidden=false;const rv=updRemote;
+ const steps=['Daten sichern',...UPD_FILES.map(f=>'Lade '+(f==='./'?'Startseite':f)),'Neue Version prüfen','Installieren'];const N=steps.length;
+ $('#updList').innerHTML=steps.map((s,i)=>`<li id="us${i}"><span>${esc(s)}</span><b></b></li>`).join('');
+ let bytes=0;const setP=(i,frac,msg)=>{const p=Math.min(100,(i+frac)/N*100);$('#updFill').style.width=p+'%';$('#updPct').textContent=Math.floor(p)+' %';if(msg)$('#updStep').textContent=msg;};
+ const mark=(i,res,cls)=>{const li=$('#us'+i);li.className=cls||'ok';li.querySelector('b').textContent=res;};
+ try{
+  let i=0;$('#us0').className='run';setP(0,0,'Daten sichern ...');localStorage.setItem('vela.backup',JSON.stringify({at:Date.now(),from:S.lastVer,data:S}));mark(0,'gesichert');SFX.soft();
+  let html=null;
+  for(const f of UPD_FILES){i++;$('#us'+i).className='run';const label=f==='./'?'Startseite':f;let last=0;
+   const b=await dl(f,(got,len)=>{bytes+=got-last;last=got;setP(i,len?got/len:Math.min(.9,got/200000),`Lade ${label} ... ${nf(bytes/1048576)} MB`);});
+   if(f==='index.html')html=new TextDecoder().decode(b);mark(i,(b.length>=1048576?nf(b.length/1048576)+' MB':b.length>=1024?Math.round(b.length/1024)+' KB':b.length+' Byte'));if(sfxOk())tone(1760+i*90,actx.currentTime,.08,.02);}
+  i++;$('#us'+i).className='run';setP(i,.3,'Neue Version prüfen ...');const m=html&&html.match(/APP_VERSION='([\d.]+)'/);const got=m?m[1]:null;
+  if(rv.version&&got&&got!==rv.version&&vNewer(rv.version,got))throw new Error('Der Server liefert noch die alte Version. Versuch es in ein paar Minuten erneut.');mark(i,'Version '+(got||rv.version));
+  i++;$('#us'+i).className='run';setP(i,.5,'Installieren ...');S.lastVer=got||rv.version;save();mark(i,'fertig');setP(N,0,'Update installiert');SFX.done();emblem('done');
+  $('#updDone').hidden=false;
+  if(vNewer(S.lastVer,APP_VERSION)){$('#updDone').textContent='Vela neu starten';$('#updDone').onclick=()=>{sessionStorage.setItem('vela.upd',S.lastVer);location.reload();};}
+  else{$('#updDone').textContent='Weiter';$('#updDone').onclick=()=>{$('#upd').hidden=true;updBusy=false;toast('Vela ist jetzt auf Version '+S.lastVer+'.');};}
+ }catch(e){SFX.err();$('#updStep').textContent=e&&e.message||'Das Update hat nicht geklappt.';$('#updDone').hidden=false;$('#updDone').textContent='Schließen';$('#updDone').onclick=()=>{$('#upd').hidden=true;updBusy=false;};}}
+$('#updGo').onclick=installUpd;
+$('#updLater').onclick=()=>{$('#upd').hidden=true;SFX.close();};
+{const want=sessionStorage.getItem('vela.upd');if(want){sessionStorage.removeItem('vela.upd');if(vNewer(want,APP_VERSION)&&!location.search.includes('v='+want))location.replace('./?v='+encodeURIComponent(want));else if(!vNewer(want,APP_VERSION))setTimeout(()=>toast('Update installiert. Vela läuft jetzt auf Version '+APP_VERSION+'.',4000),1200);}}
+setTimeout(checkUpdate,1800);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updChecked>15*60000)checkUpdate();});
 
 /* ---------- Hochformat behalten ---------- */
 function orient(){const app=$('#app'),vw=innerWidth,vh=innerHeight;const touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
