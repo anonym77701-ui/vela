@@ -347,7 +347,7 @@ input,select,textarea{font-size:16px!important}
   <div class="top">
     <div><div class="clock" id="clock">00:00<small>00</small></div><div class="hud date" id="date"></div></div>
     <div class="tools">
-      <button class="tb brk" data-open="pShop" aria-label="Premium"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10z"/><path d="M2 10h20M9 4l3 17 3-17"/></svg></button>
+      <button class="tb brk" data-open="pShop" aria-label="Kern-Design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></button>
       <button class="tb brk" data-open="pTasks" aria-label="Aufgaben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><b id="badge" hidden></b></button>
       <button class="tb brk" data-open="pLog" aria-label="Protokoll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>
       <button class="tb brk" data-open="pSet" aria-label="System"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -406,21 +406,13 @@ input,select,textarea{font-size:16px!important}
     <button class="wide brk" id="sReset">Tour und Installation neu starten</button>
   </div></div>
 
-<div class="panel" id="pShop"><div class="ph"><h2>Premium</h2><button class="x brk" data-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="panel" id="pShop"><div class="ph"><h2>Kern-Design</h2><button class="x brk" data-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="pb">
     <div class="shint hud" id="shint" hidden>Installation läuft weiter</div>
     <div class="mini" id="mini"><i></i><i></i><i></i><b></b></div>
     <div class="pname" id="pname">Eis</div>
     <div id="sw"></div>
-    <ul class="feat">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><div>26 Kern-Designs<small>Einfarbig, zweifarbig und animiert, für den Kreis in der Mitte</small></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><div>Gedächtnis<small>Vela merkt sich dauerhaft, was du ihm über dich erzählst</small></div></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><div>Längerer Verlauf<small>Er behält viermal so viel vom Gespräch im Kopf</small></div></li>
-    </ul>
-    <div class="plans"><button class="plan brk on" data-plan="y"><span class="hud">Jährlich</span><strong>39,99 €</strong><em>pro Jahr</em><span class="save">33 % sparen</span></button><button class="plan brk" data-plan="m"><span class="hud">Monatlich</span><strong>4,99 €</strong><em>pro Monat</em></button></div>
-    <button class="wide fill" id="buy">Premium holen</button>
-    <p class="fine">Die Bezahlung ist noch nicht freigeschaltet. Es wird nichts berechnet.</p>
-    <button class="wide brk" id="later">Später</button>
+    <button class="wide fill" id="later" style="margin-top:18px">Fertig</button>
   </div></div>
 <div id="cardv" class="brk" hidden></div>
 <div id="scan" hidden><div class="scbox"><div class="scw brk"><img id="scImg" alt=""><div class="scg"></div><i class="scl"></i></div></div><div class="scres brk"><div class="hud" id="scSt">Analysiere</div><div id="scTxt"></div></div><button class="wxclose" id="scClose" aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -477,7 +469,7 @@ for(const k of ['key','elKey','elVoice'])if(S[k]===undefined)S[k]='';
 if(!S.v3){S.v3=1;S.voice=S.elKey?'el:onwK4e9ZLuTAKqWW03F9':framed?'ios:auto':'thorsten';}
 if(!S.voice||!/^(el:|thorsten|ios:|claude:)/.test(S.voice))S.voice='ios:auto';
 if(!S.els)S.els={};if(!S.bg)S.bg='tiefsee';if(S.bgDim===undefined)S.bgDim=.45;if(S.bgBlur===undefined)S.bgBlur=0;
-if(S.premium===undefined)S.premium=false;if(!S.theme)S.theme='eis';if(!S.memory)S.memory=[];
+S.premium=true;if(!S.theme)S.theme='eis';if(!S.memory)S.memory=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sample=null,tts=null,dict=null,mode='idle',busy=false,booted=false,bootT=0,boost=0,audioLvl=0;
 try{if(window.claude){claude.use('sample').then(x=>sample=x).catch(()=>{});claude.use('tts').then(x=>{tts=x;fillVoices()}).catch(()=>{});
@@ -1212,21 +1204,17 @@ $('#edDone').onclick=()=>{exitEdit();toast('Design gespeichert.');};
 $('#sDesign').onclick=()=>{store();enterEdit();};
 
 $('#dclose2').onclick=closeDesign;
-/* ---------- Premium-Shop ---------- */
+/* ---------- Kern-Design (kostenlos) ---------- */
 let preview=S.theme,plan='y',installing=false;
 function swatch(th){const g=th.k==='s'?`rgb(${rgbs(th.c[0])})`:`conic-gradient(${[...th.c,th.c[0]].map(c=>'rgb('+rgbs(c)+')').join(',')})`;
  return `<button data-th="${th.id}" class="${th.id===preview?'on':''} ${th.k==='a'?'an':''}" style="--g:${g};--s:${rgbs(th.c[0])}"><span></span>${th.id!=='eis'&&!S.premium?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':''}${esc(th.n)}</button>`;}
 function renderShop(){$('#shint').hidden=!installing;
  $('#sw').innerHTML=[['s','Einfarbig'],['d','Zweifarbig'],['a','Animiert']].map(([k,n])=>`<div class="grp">${n}</div><div class="swatches">${THEMES.filter(t=>t.k===k).map(swatch).join('')}</div>`).join('');
- $('#pname').textContent=TH(preview).n+(preview!=='eis'&&!S.premium?'  ·  Premium':'');
- document.querySelectorAll('.plan').forEach(b=>b.classList.toggle('on',b.dataset.plan===plan));
- $('#buy').textContent=S.premium?'Premium ist aktiv':'Premium holen';}
+ $('#pname').textContent=TH(preview).n;}
 setInterval(()=>{pushCss();if($('#pShop').classList.contains('on')){const [a,b]=themeColors(TH(preview),performance.now()/1000);const m=$('#mini').style;m.setProperty('--m',rgbs(a));m.setProperty('--m2',rgbs(b));}},120);
 function openShop(){openPanel('pShop');renderShop();}
 $('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;preview=b.dataset.th;if(S.premium){S.theme=preview;save();applyTheme();}blip(true);renderShop();});
-document.querySelectorAll('.plan').forEach(b=>b.onclick=()=>{plan=b.dataset.plan;renderShop()});
-$('#buy').onclick=()=>{if(S.premium)return;toast('Die Bezahlung ist noch nicht freigeschaltet. Es wurde nichts berechnet.',5000);};
-$('#later').onclick=()=>{closeAll();preview=S.premium?S.theme:'eis';};
+$('#later').onclick=()=>{closeAll();SFX.close();};
 
 /* ---------- Anmeldung und Sperre ---------- */
 const PW_HASH='9a1994d455776a47f25ec89b0bdb2796b295c2277e202bc340cc025820627dc4';
@@ -1247,7 +1235,7 @@ async function tryLogin(e){e.preventDefault();unlock();const name=$('#lgName').v
  if(isLocked()){showLock(false);return;}
  const ok=(await sha(pw))===PW_HASH;
  if(ok){S.lock={fails:0,stage:0,until:0,perm:false};S.user=name;S.loggedIn=true;save();SFX.done();emblem('done');$('#login').hidden=true;
-  const n=afterLogin;afterLogin=null;toast('Willkommen, '+name+'.');if(n)n();else{$('#app').classList.remove('setup');goStart();}return;}
+  const n=afterLogin;afterLogin=null;toast('Willkommen, '+name+'.');setTimeout(checkUpdate,2500);if(n)n();else{$('#app').classList.remove('setup');goStart();}return;}
  S.lock.fails++;SFX.err();shakeEl($('#lgPw'));$('#lgPw').value='';
  if(S.lock.fails>=3){S.lock.fails=0;if(S.lock.stage>=2){S.lock.perm=true;}else{S.lock.until=Date.now()+LOCK_MIN[S.lock.stage]*60000;S.lock.stage++;}save();$('#login').hidden=true;showLock(true);return;}
  save();renderTries();const l=triesLeft();$('#lgErr').textContent=`Falsches Passwort. Noch ${l} ${l===1?'Versuch':'Versuche'}.`;}
@@ -1302,14 +1290,14 @@ async function install(){installing=true;$('#onb').hidden=true;$('#inst').hidden
   const minT=MIN*w/total;let el=performance.now()-t0;
   if(el<minT){const from=real===null?soft:Math.min(.99,real),t1=performance.now(),rest=minT-el;real=-1;
    await new Promise(r=>{const st=()=>{const k=Math.min(1,(performance.now()-t1)/rest);setP(done+w*(from+(1-from)*k*.999));if(k<1)setTimeout(st,120);else r()};st();});}
-  clearInterval(iv);done+=w;setP(done);li.className='ok';li.querySelector('b').textContent=res;if(i===2&&!S.shopSeen){S.shopSeen=1;save();openShop();}}
+  clearInterval(iv);done+=w;setP(done);li.className='ok';li.querySelector('b').textContent=res;}
  clearInterval(tipIv);installing=false;$('#shint').hidden=true;$('#istep').textContent='Installation abgeschlossen';blip(true);S.onboarded=1;save();voiceStatus();$('#launch').hidden=false;}
 $('#launch').onclick=()=>{buildP=null;$('#inst').hidden=true;$('#boot').hidden=true;showLogin(()=>{$('#app').classList.remove('setup');goStart();});};
 if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classList.add('setup');onSlide();}
 else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
