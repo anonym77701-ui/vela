@@ -348,6 +348,7 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 </style>
 </head>
 <body>
+<div id="saProbe" style="position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)"></div>
 <div class="app" id="app">
 <div id="wall"></div><div id="dim"></div>
 <canvas id="bg"></canvas>
@@ -459,7 +460,7 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
   <form id="lkAdmin" hidden autocomplete="off"><input class="field brk" id="lkCode" placeholder="Freigabe-Code" autocapitalize="characters" spellcheck="false"><button class="wide" style="margin-top:10px">Freigeben</button></form></div>
 <div id="upd" hidden>
   <div id="updAsk"><div class="hud" style="color:rgb(var(--c))">Update verfügbar</div><h3 class="updh">Neue Version von Vela</h3><div class="csub" id="updV"></div><ul class="updn" id="updNotes"></ul>
-    <button class="wide fill" id="updGo">Update installieren</button><button class="wide brk" id="updLater">Später</button></div>
+    <button class="wide fill" id="updGo">Update installieren</button><div class="cnote">Das Update ist nötig, damit Vela weiter funktioniert.</div></div>
   <div id="updRun" hidden><div class="ih"><h3>Update</h3><div class="pct" id="updPct">0 %</div></div><div class="pbar"><i id="updFill"></i></div><div class="istep" id="updStep">Vorbereitung</div><ol class="ilist" id="updList"></ol><button class="wide fill" id="updDone" hidden>Weiter</button></div>
 </div>
 <div id="boot"><pre id="bootLog"></pre><button class="wide fill" id="go">System aktivieren</button></div>
@@ -652,7 +653,7 @@ async function sayThorsten(text,id){const m=await loadThorsten();if(!m||id!==spe
  return true;}
 function sayIOS(text,id){return new Promise(res=>{const v=iosVoice();if(!synth||!v)return res(false);try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=v.lang;u.voice=v;u.rate=S.rate;u.pitch=.95;
  u.onstart=()=>{if(id===speakId)setMode('talk')};u.onboundary=()=>{boost=1};u.onend=u.onerror=()=>res(true);synth.speak(u);}catch(e){res(false)}});}
-async function say(text,force){if((!S.speak&&!force)||!text)return;text=text.slice(0,1500);const id=++speakId;
+async function say(text,force){if(updActive||(!S.speak&&!force)||!text)return;text=text.slice(0,1500);const id=++speakId;
  try{let ok=false;
   if(S.voice.startsWith('claude:')&&tts){setMode('talk');await tts.speak(text,{voice:S.voice.slice(7),rate:S.rate,language:'de'}).catch(()=>{});return;}
   if(S.voice.startsWith('el:'))ok=await sayEleven(text,id);
@@ -780,7 +781,7 @@ function bootLines(){const n=S.tasks.filter(t=>!t.done).length;
   'Mikrofon: '+(framed?'im Claude-Fenster gesperrt':Rec?'bereit':'nicht verfügbar'),
   'Aufgaben: '+n+' offen'];}
 let bi=0;const BL=bootLines();(function bootLine(){if(bi>=BL.length)return;$('#bootLog').textContent+=(bi?'\n':'')+'> '+BL[bi];bi++;setTimeout(bootLine,300)})();
-function goStart(){unlock();startSound();$('#boot').classList.add('gone');booted=true;bootT=performance.now();ripples.push(performance.now()+600);setTimeout(()=>{$('#boot').hidden=true},700);
+function goStart(){if(updActive)return;unlock();startSound();$('#boot').classList.add('gone');booted=true;bootT=performance.now();ripples.push(performance.now()+600);setTimeout(()=>{$('#boot').hidden=true},700);
  const g=greeting()+' Was kann ich für dich tun?';setTimeout(()=>{typeOut(g);say(g)},1500);}
 $('#go').onclick=goStart;
 
@@ -1305,16 +1306,16 @@ if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classLi
 else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.3.2';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
-let updRemote=null,updChecked=0,updBusy=false;
+let updRemote=null,updChecked=0,updBusy=false;var updActive=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
 async function checkUpdate(){if(!S.onboarded||!S.loggedIn||updBusy)return;updChecked=Date.now();
  if(!S.lastVer){S.lastVer=APP_VERSION;save();}
  let rv=null;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)rv=await r.json();}catch(e){}
  if(rv&&rv.version&&vNewer(rv.version,APP_VERSION)){updRemote=rv;showUpd();return;}
  if(vNewer(APP_VERSION,S.lastVer)){updRemote=rv&&rv.version===APP_VERSION?rv:{version:APP_VERSION,notes:[]};showUpd();}}
-function showUpd(){const u=$('#upd'),rv=updRemote;$('#updV').textContent=`Version ${S.lastVer||APP_VERSION} auf ${rv.version}`;
+function showUpd(){updActive=true;hush();stopAmbient(true);const u=$('#upd'),rv=updRemote;$('#updV').textContent=`Version ${S.lastVer||APP_VERSION} auf ${rv.version}`;
  $('#updNotes').innerHTML=(rv.notes||[]).slice(0,8).map(n=>`<li>${esc(n)}</li>`).join('')||'<li>Verbesserungen und Fehlerbehebungen</li>';
  $('#updAsk').hidden=false;$('#updRun').hidden=true;u.hidden=false;SFX.open();emblem('brief');}
 async function dl(url,on){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw new Error(`Die Datei ${url} ist nicht erreichbar (${r.status}).`);
@@ -1337,17 +1338,18 @@ async function installUpd(){if(updBusy)return;updBusy=true;unlock();$('#updAsk')
   i++;$('#us'+i).className='run';setP(i,.5,'Installieren ...');S.lastVer=got||rv.version;save();mark(i,'fertig');setP(N,0,'Update installiert');SFX.done();emblem('done');
   $('#updDone').hidden=false;
   if(vNewer(S.lastVer,APP_VERSION)){$('#updDone').textContent='Vela neu starten';$('#updDone').onclick=()=>{sessionStorage.setItem('vela.upd',S.lastVer);location.reload();};}
-  else{$('#updDone').textContent='Weiter';$('#updDone').onclick=()=>{$('#upd').hidden=true;updBusy=false;toast('Vela ist jetzt auf Version '+S.lastVer+'.');};}
- }catch(e){SFX.err();$('#updStep').textContent=e&&e.message||'Das Update hat nicht geklappt.';$('#updDone').hidden=false;$('#updDone').textContent='Schließen';$('#updDone').onclick=()=>{$('#upd').hidden=true;updBusy=false;};}}
+  else{$('#updDone').textContent='Weiter';$('#updDone').onclick=()=>{$('#upd').hidden=true;updBusy=false;updActive=false;toast('Vela ist jetzt auf Version '+S.lastVer+'.');};}
+ }catch(e){SFX.err();$('#updStep').textContent=e&&e.message||'Das Update hat nicht geklappt.';$('#updDone').hidden=false;$('#updDone').textContent='Schließen';$('#updDone').textContent='Erneut versuchen';$('#updDone').onclick=()=>{updBusy=false;$('#updDone').hidden=true;installUpd();};}}
 $('#updGo').onclick=installUpd;
-$('#updLater').onclick=()=>{$('#upd').hidden=true;SFX.close();};
 {const want=sessionStorage.getItem('vela.upd');if(want){sessionStorage.removeItem('vela.upd');if(vNewer(want,APP_VERSION)&&!location.search.includes('v='+want))location.replace('./?v='+encodeURIComponent(want));else if(!vNewer(want,APP_VERSION))setTimeout(()=>toast('Update installiert. Vela läuft jetzt auf Version '+APP_VERSION+'.',4000),1200);}}
-setTimeout(checkUpdate,1800);
+checkUpdate();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updChecked>15*60000)checkUpdate();});
 
 /* ---------- Hochformat behalten ---------- */
 function orient(){const app=$('#app');let a=typeof window.orientation==='number'?window.orientation:(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:0);
- app.classList.toggle('rotR',a===-90||a===270);['position','top','left','margin','maxWidth','width','height','transformOrigin','transform'].forEach(k=>app.style[k]='');requestAnimationFrame(size);}
+ let right=a===-90||a===270;const pr=getComputedStyle($('#saProbe')),L=parseFloat(pr.paddingLeft)||0,Rr=parseFloat(pr.paddingRight)||0;
+ if(innerWidth>innerHeight&&Math.abs(L-Rr)>4)right=Rr>L;
+ app.classList.toggle('rotR',right);['position','top','left','margin','maxWidth','width','height','transformOrigin','transform'].forEach(k=>app.style[k]='');requestAnimationFrame(size);}
 addEventListener('resize',orient);addEventListener('orientationchange',orient);
 try{screen.orientation&&screen.orientation.addEventListener('change',orient)}catch(e){}
 
