@@ -260,6 +260,33 @@ input,select,textarea{font-size:16px!important}
 .choice{font:600 17px/1.25 var(--hud);letter-spacing:.06em;color:#fff;text-align:center;max-width:56%;text-shadow:0 0 14px rgb(var(--c));text-transform:uppercase}
 .choice.win{animation:winp .6s ease-out}
 @keyframes winp{40%{transform:scale(1.25)}}
+#cardv.place{max-height:58%}
+.plc .pgal{position:relative;margin:-16px -16px 14px;height:220px;overflow:hidden;background:#061118}
+.plc .ptrack{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.plc .ptrack::-webkit-scrollbar{display:none}
+.plc .ptrack img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;opacity:0;transition:opacity .7s;-webkit-user-drag:none;user-select:none}
+.plc .ptrack img.ok{opacity:1}
+.plc .pgal::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,14,.45),rgba(3,10,14,0) 32%,rgba(3,10,14,0) 50%,rgba(3,10,14,.94));pointer-events:none}
+.plc .pov{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;pointer-events:none}
+.plc .pov h3,.plc .pnh h3{margin:4px 0 4px;font:600 26px/1.1 var(--hud);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.plc .pco{font:500 11px var(--hud);letter-spacing:.14em;color:rgb(var(--c))}
+.plc .pgal .x{position:absolute;top:12px;right:12px;z-index:3;background:rgba(3,10,14,.55)}
+.plc .pdots{position:absolute;right:16px;top:20px;left:auto;z-index:2;display:flex;gap:5px;margin-right:52px}
+.plc .pdots i{width:6px;height:6px;background:rgba(255,255,255,.35);transition:background .3s}
+.plc .pgal.empty{height:130px}
+.plc .pfacts div:last-child:nth-child(odd){grid-column:1/-1}
+#app.globe #cname,#app.globe #emb{opacity:0;transition:opacity .4s}
+#cname{transition:opacity .4s}
+.plc .pdots i.on{background:rgb(var(--c))}
+.plc .pfacts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:14px}
+.plc .pfacts div{background:rgba(3,10,14,.97);padding:10px 12px;min-width:0;animation:dIn .45s both;animation-delay:calc(var(--i)*60ms)}
+.plc .pfacts b{display:block;margin-top:5px;font:600 15px/1.3 var(--hud);color:var(--ink);letter-spacing:.02em;overflow-wrap:anywhere}
+.plc .pflag{height:13px;vertical-align:-1px;margin-right:7px;border:1px solid rgba(255,255,255,.15)}
+.plc .pext{font-size:15px;line-height:1.55;color:var(--ink);opacity:.9}
+.plc .dact button{height:44px}
+.dimg{display:block;width:calc(100% + 32px);margin:-4px -16px 14px;height:160px;object-fit:cover;opacity:0;transition:opacity .6s}
+.dimg.ok{opacity:1}
+@keyframes dIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #cardv{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:6;max-height:76%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background-color:rgba(3,10,14,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:16px}
 .chd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .chd h3{margin:3px 0 0;font:600 19px/1.2 var(--hud);letter-spacing:.08em;text-transform:uppercase;color:#fff}
@@ -372,6 +399,20 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 .sprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center}
 .sprow div{border:1px solid var(--line);padding:8px 4px}.sprow b{display:block;font:500 22px var(--hud);color:#fff;font-variant-numeric:tabular-nums}.sprow small{font:500 10px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .tips{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink)}
+.dsec{margin:14px 0 4px}.dsec h4{margin:0 0 8px;font:600 12px var(--hud);letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--c))}
+.dsub{font-size:14px;color:var(--mut);margin:-6px 0 8px}
+.dck{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:11px 2px;border-bottom:1px solid rgba(var(--c),.12);font-size:16px;line-height:1.35;color:var(--ink);animation:wxin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*35ms)}
+.dck .bx{width:22px;height:22px;flex:none;border:1.5px solid rgb(var(--c));display:grid;place-items:center;margin-top:1px;transition:background .2s}
+.dck.on .bx{background:rgb(var(--c));color:#03070a}.dck.on .tx{color:var(--mut);text-decoration:line-through}
+.dli{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(var(--c),.12);font-size:16px;line-height:1.4;animation:wxin .45s both;animation-delay:calc(var(--i,0)*35ms)}
+.dli .n{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid rgba(var(--c),.6);display:grid;place-items:center;font:600 11px var(--hud);color:rgb(var(--c))}
+.dli .dot{width:6px;height:6px;flex:none;margin-top:9px;background:rgb(var(--c));box-shadow:0 0 6px rgb(var(--c))}
+.dtx{font-size:16px;line-height:1.55;white-space:pre-wrap}
+.dtb{overflow-x:auto;margin:0 -2px}.dtb table{border-collapse:collapse;width:100%;font-size:14px}.dtb th{text-align:left;font:600 11px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c));padding:8px 10px;border-bottom:1px solid rgb(var(--c))}
+.dtb td{padding:9px 10px;border-bottom:1px solid rgba(var(--c),.12);white-space:nowrap}
+.dprog{height:3px;background:rgba(var(--c),.15);margin:2px 0 6px}.dprog i{display:block;height:100%;background:rgb(var(--c));transition:width .3s}
+.dact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}.dact button{height:44px;font:500 11px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c))}
+.mhd{font:600 12px var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:14px 0 4px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
@@ -446,6 +487,8 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
     <button class="wide fill" id="sDone">Speichern</button>
     <button class="wide brk" id="sLogout">Abmelden</button>
     <button class="wide brk" id="sReset">Tour und Installation neu starten</button>
+    <label class="l hud">Fehlerprotokoll</label><div class="tip brk" id="errList" style="margin-top:0;max-height:200px;overflow-y:auto;white-space:pre-wrap;-webkit-user-select:text;user-select:text"></div>
+    <div class="drow" style="margin-top:8px"><button class="wide brk" id="errCopy" style="margin:0">Kopieren</button><button class="wide brk" id="errClear" style="margin:0">Leeren</button></div>
   </div></div>
 
 <div class="panel" id="pShop"><div class="ph"><h2>Kern-Design</h2><button class="x brk" data-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -560,13 +603,15 @@ function applyTheme(){setColors(performance.now()/1000);pushCss();}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lvl=.1,ringTxt='',buildP=null,ta=0,lastTs=0,spd=1,nextSyl=0,lastRip=0;
 function arc(r,a0,a1,w,col){ctx.beginPath();ctx.arc(0,0,r,a0,a1);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();}
-function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-lastTs)/1000));lastTs=ts;spd+=((mode==='talk'?1.9:mode==='think'?2.6:mode==='listen'?1.4:1)-spd)*.04;ta+=dt*spd;const t=reduce?0:ta;setColors(ts/1000);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+function covered(){return !$('#bld').hidden||!$('#pWeather').hidden||!$('#scan').hidden||document.hidden;}
+function frame(ts){if(covered()){lastTs=ts;requestAnimationFrame(frame);return;}const dt=Math.min(.05,Math.max(0,(ts-lastTs)/1000));lastTs=ts;spd+=((mode==='talk'?1.9:mode==='think'?2.6:mode==='listen'?1.4:1)-spd)*.04;ta+=dt*spd;const t=reduce?0:ta;setColors(ts/1000);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
  for(const p of parts){p.y-=p.v;if(p.y<0){p.y=1;p.x=Math.random()}ctx.fillStyle=C(p.a*(.6+.4*Math.sin(t*2+p.x*9)));ctx.fillRect(p.x*W,p.y*H,p.s,p.s);}
  const b=buildP!==null?buildP:booted?Math.min(1,(ts-bootT)/1800):0,e=1-Math.pow(1-b,3);
  const tgt=mode==='talk'?(audioLvl>0?.35+Math.min(audioLvl*4,.65):.55+boost*.45):mode==='think'?.45:mode==='listen'?.6+.25*Math.sin(t*5):.12+.05*Math.sin(t*1.3);
  lvl+=(tgt-lvl)*.12;boost*=.9;if(mode==='talk'&&ts>nextSyl){boost=Math.max(boost,.45+Math.random()*.55);nextSyl=ts+90+Math.random()*170+(Math.random()<.08?320:0);if(boost>.9&&ts-lastRip>420){ripples.push(ts);lastRip=ts;}}
  const live=booted||buildP!==null;const {x,y}=slot,R=slot.r*(live?(.8+.12*e):.86),A=v=>v*(live?Math.max(e,.3):.35);
- ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='lighter';
+ globeStep(dt,t);const gk=GLB.k;ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='lighter';if(gk>.001){ctx.globalAlpha=Math.max(0,1-gk*1.25);const s=1-.35*gk;ctx.scale(s,s);}
+ if(gk<.8){
  // Halo
  let g=ctx.createRadialGradient(0,0,R*.2,0,0,R*1.15);g.addColorStop(0,C(A(.10+lvl*.12)));g.addColorStop(1,C(0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.15,0,7);ctx.fill();
  // Textring
@@ -624,7 +669,9 @@ function frame(ts){const dt=Math.min(.05,Math.max(0,(ts-lastTs)/1000));lastTs=ts
  else if(coreFx&&ts>=coreFx.until)coreFx=null;
  // Tipp-Wellen
  for(let i=ripples.length-1;i>=0;i--){const p=(ts-ripples[i])/950;if(p<0)continue;if(p>1){ripples.splice(i,1);continue}arc(R*(.32+p*.68),0,Math.PI*2,1.4,C(.55*(1-p)*(1-p)));}
- ctx.restore();
+ }
+ ctx.restore();ctx.globalAlpha=1;
+ if(gk>.001)drawGlobe(t);
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 
@@ -755,13 +802,35 @@ function render(){
  ringTxt=(nm+' // PERSÖNLICHER ASSISTENT // SYSTEM AKTIV // ').repeat(2);
  const open=S.tasks.filter(t=>!t.done).length;$('#rTasks').textContent=open+' offen';$('#badge').hidden=!open;$('#badge').textContent=open;
  if(!busy){const rv=[...S.msgs].reverse();const a=rv.find(m=>m.r==='a'),u=rv.find(m=>m.r==='u');$('#said').textContent=u?u.t:'';if(booted)showReply(a?a.t:greeting()+' Was kann ich für dich tun?');}
- $('#chips').innerHTML=(S.timer?'<button class="brk" data-act="tstop">Timer stoppen</button>':'')+['Briefing für heute','Bau mir eine App','Internet prüfen','Wie ist das Wetter?','Timer 5 Minuten','Meine Projekte'].map(s=>`<button class="brk" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+ $('#chips').innerHTML=(S.timer?'<button class="brk" data-act="tstop">Timer stoppen</button>':'')+['Briefing für heute','Mach mir eine Einkaufsliste','Bau mir eine App','Wie ist das Wetter?','Internet prüfen','Meine Sachen'].map(s=>`<button class="brk" data-s="${esc(s)}">${esc(s)}</button>`).join('');
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.filter));
  const ls=S.tasks.filter(t=>S.filter==='erledigt'?t.done:!t.done);
  $('#tlist').innerHTML=ls.length?ls.map(t=>`<div class="row brk ${t.done?'done':''}" data-id="${t.id}"><button class="sq" data-a="tog" aria-label="Erledigt">${t.done?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>':''}</button><div class="t">${esc(t.title)}<span class="m">${t.prio==='hoch'?'<span class="hi">Hoch</span> ':''}${esc(t.due)}</span></div><button class="x" data-a="del" aria-label="Löschen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):`<div class="empty hud">${S.filter==='erledigt'?'Noch nichts erledigt':'Keine offenen Aufgaben'}</div>`;
  $('#chat').innerHTML=S.msgs.length?S.msgs.map(m=>`<div class="msg ${m.r==='u'?'u':'brk'}">${esc(m.t)}</div>`).join(''):'<div class="empty hud">Noch keine Einträge</div>';}
 
 /* ---------- KI ---------- */
+/* ---------- KI-Verbindung: Wiederholen, klare Fehler, Protokoll ---------- */
+const ERRKEY='vela.err';
+function logErr(where,msg){try{const L=JSON.parse(localStorage.getItem(ERRKEY)||'[]');L.unshift({t:Date.now(),w:String(where).slice(0,40),m:String(msg||'').slice(0,300),v:typeof APP_VERSION!=='undefined'?APP_VERSION:''});localStorage.setItem(ERRKEY,JSON.stringify(L.slice(0,30)));}catch(e){}}
+addEventListener('error',e=>logErr('Skript',(e.message||'Fehler')+(e.lineno?' (Zeile '+e.lineno+')':'')));
+addEventListener('unhandledrejection',e=>logErr('Ablauf',e.reason&&e.reason.message||e.reason));
+function apiMsg(status,j){const m=j&&j.error&&j.error.message||'';const t=j&&j.error&&j.error.type||'';
+ if(status===401)return 'Der API-Schlüssel stimmt nicht oder ist abgelaufen. Prüfe ihn unter System.';
+ if(status===403)return 'Dieser Schlüssel darf das nicht. Erstelle in der Console einen neuen.';
+ if(status===404)return 'Das KI-Modell ist gerade nicht verfügbar.';
+ if(status===413)return 'Die Anfrage war zu groß.';
+ if(status===429)return 'Gerade zu viele Anfragen. Versuch es in einer Minute noch einmal.';
+ if(status===400&&/credit|balance/i.test(m))return 'Dein Guthaben in der Claude Console ist aufgebraucht.';
+ if(status===529||t==='overloaded_error')return 'Die KI ist gerade überlastet. Versuch es gleich noch einmal.';
+ if(status>=500)return 'Die KI hat einen Serverfehler. Versuch es gleich noch einmal.';
+ return 'Fehler von der KI: '+(m||('Status '+status));}
+async function apiCall(body){const wait=[0,1500,4000];let lastErr=null;
+ for(const w of wait){if(w)await new Promise(r=>setTimeout(r,w));let r;
+  try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)});}
+  catch(e){lastErr=new Error(navigator.onLine?'Keine Verbindung zur KI. Prüfe dein Internet.':'Keine Internetverbindung.');continue;}
+  if(r.ok)return r;const j=await r.json().catch(()=>({}));const msg=apiMsg(r.status,j);logErr('KI '+r.status,(j.error&&j.error.message)||msg);
+  lastErr=new Error(msg);lastErr.api=true;lastErr.status=r.status;lastErr.raw=(j.error&&j.error.message)||'';if(![429,500,502,503,504,529].includes(r.status))break;}
+ throw lastErr||new Error('Unbekannter Fehler');}
 const TOOLS=[
  {name:'aufgabe_anlegen',description:'Legt eine Aufgabe oder Erinnerung in der Aufgabenliste an.',schema:{type:'object',properties:{titel:{type:'string'},faellig:{type:'string',description:'z. B. heute 18 Uhr, Freitag'},prioritaet:{type:'string',enum:['normal','hoch']}},required:['titel']},
   run:i=>{S.tasks.unshift({id:Date.now()+Math.floor(Math.random()*999),title:String(i.titel||'Aufgabe').slice(0,140),due:String(i.faellig||'').slice(0,40),prio:i.prioritaet==='hoch'?'hoch':'normal',done:false});save();render();return {ok:true}}},
@@ -777,24 +846,31 @@ function system(){const now=new Date();const open=S.tasks.filter(t=>!t.done).map
  return `Du bist ${S.name}, die persönliche KI deines Nutzers auf seinem iPhone: ein souveräner, loyaler Bordcomputer mit britisch-trockenem Humor, präzise und ruhig. Du duzt ihn${S.user?' und sprichst ihn als "'+S.user+'" an':''}.
 Regeln: Antworte auf Deutsch. Deine Antwort wird laut vorgelesen: höchstens drei kurze Sätze, außer er will ausdrücklich mehr. Keine Emojis, kein Markdown, keine Listenzeichen, schreibe Zahlen und Uhrzeiten so, dass man sie gut vorlesen kann.
 Wenn er dir etwas zum Erledigen oder Merken gibt, nutze aufgabe_anlegen. Wenn er sagt, etwas sei erledigt, nutze aufgabe_erledigen. Bei "Briefing" fasse Tageszeit, offene Aufgaben und Prioritäten knapp zusammen.
-Du kannst auf dem iPhone keine Apps bedienen, nicht anrufen, keine Nachrichten senden und keine Kalendereinträge machen. Sag das ehrlich in einem Satz und biete an, es als Aufgabe festzuhalten.
-Deine Werkzeuge: Apps, Spiele, Tools und Webseiten bauen und ändern mit Live-Vorschau (app_bauen; frag kurz nach, wenn die Beschreibung zu dünn ist, sonst bau direkt), Internetgeschwindigkeit messen (internet_pruefen), Timer und Countdowns, Münze, Würfel und Zufallsauswahl, Wikipedia-Wissen, Währungsumrechnung mit EZB-Kursen, Krypto-Kurse, Kalendertermine (der Nutzer bestätigt am iPhone), Anrufe und Nachrichten vorbereiten (nur mit Nummern, die er dir nennt; er tippt selbst auf Anrufen oder Senden), Navigation mit Apple Karten. Fotos analysiert er über den Kamera-Knopf neben dem Eingabefeld. Nutze die Werkzeuge statt zu raten und nenne nur Werte aus ihren Ergebnissen. Bei Zufall erst das Werkzeug, dann das Ergebnis nennen. Für jede Wetterfrage nutze wetter_anzeigen und nenne nur Werte aus dessen Ergebnis; das Dashboard erscheint dabei von selbst, sag also nur kurz das Wichtigste. Schlägt es fehl, sag ehrlich warum. Du hast keinen Live-Zugriff auf Nachrichten, Kurse, E-Mails oder seinen Kalender. Frag nie nach Passwörtern oder Zugangsdaten von anderen Diensten. Erfinde niemals Termine, Aufgaben, Fakten oder Ereignisse; nenne nur, was in den offenen Aufgaben steht oder was er dir gesagt hat.
+Andere Apps auf dem iPhone kannst du nicht fernsteuern; Anrufe, Nachrichten, Termine und Routen bereitest du mit deinen Werkzeugen vor, und er bestätigt selbst.
+GRUNDSATZ: Du bist sehr fähig. Sag nie, dass du etwas nicht kannst oder nicht weißt, bevor du es mit deinen Werkzeugen versucht hast. Für alles Aktuelle oder Unbekannte (Nachrichten, Ereignisse, Sportergebnisse, Preise, Öffnungszeiten, Produkte, Filme, Personen, Unternehmen) nutze web_search, falls verfügbar, und fasse das Ergebnis kurz und vorlesbar zusammen, ohne Links vorzulesen; besteht das Ergebnis aus mehreren Punkten, zeig es zusätzlich mit inhalt_erstellen. Fragt er nach einem Land, einer Stadt, Insel, Region, einem Ort oder einer Sehenswürdigkeit, nutze IMMER ort_zeigen: dein Kern wird zum Globus und eine Karte mit Bildern und echten Fakten erscheint; sag danach nur ein oder zwei Sätze.
+WICHTIG: Alles läuft über die App. Will der Nutzer etwas Strukturiertes wie eine Liste, Checkliste, Einkaufsliste, To-do-Liste, Packliste, ein Rezept, einen Plan, Zeitplan, eine Tabelle, einen Vergleich, eine Übersicht oder Notiz, dann lege es IMMER mit inhalt_erstellen als saubere Ansicht an und schreib es NICHT als Text; danach sag nur einen kurzen Satz. Will er etwas ändern (hinzufügen, streichen, umsortieren), sende mit inhalt_erstellen und ersetzt die komplette neue Fassung. Allgemeine Wissensfragen beantwortest du selbst kurz, ohne Wikipedia. Deine Werkzeuge: Apps, Spiele, Tools und Webseiten bauen und ändern mit Live-Vorschau (app_bauen; frag kurz nach, wenn die Beschreibung zu dünn ist, sonst bau direkt), Internetgeschwindigkeit messen (internet_pruefen), Timer und Countdowns, Münze, Würfel und Zufallsauswahl, Wikipedia-Wissen, Währungsumrechnung mit EZB-Kursen, Krypto-Kurse, Kalendertermine (der Nutzer bestätigt am iPhone), Anrufe und Nachrichten vorbereiten (nur mit Nummern, die er dir nennt; er tippt selbst auf Anrufen oder Senden), Navigation mit Apple Karten. Fotos analysiert er über den Kamera-Knopf neben dem Eingabefeld. Nutze die Werkzeuge statt zu raten und nenne nur Werte aus ihren Ergebnissen. Bei Zufall erst das Werkzeug, dann das Ergebnis nennen. Für jede Wetterfrage nutze wetter_anzeigen und nenne nur Werte aus dessen Ergebnis; das Dashboard erscheint dabei von selbst, sag also nur kurz das Wichtigste. Schlägt es fehl, sag ehrlich warum. Auf seine E-Mails und seinen Kalender hast du keinen Zugriff. Frag nie nach Passwörtern oder Zugangsdaten von anderen Diensten. Erfinde niemals Termine, Aufgaben, Fakten oder Ereignisse; nenne nur, was in den offenen Aufgaben steht oder was er dir gesagt hat.
 Jetzt: ${now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.
 ${S.about?'Über den Nutzer: '+S.about+'\n':''}${S.premium&&S.memory.length?'Was du dir gemerkt hast:\n- '+S.memory.join('\n- ')+'\nNutze merken, wenn er dir Neues über sich erzählt.\n':''}Offene Aufgaben:
-${open}`;}
+${open}${docsContext()}`;}
+let noWeb=false;
+function webTool(){if(noWeb||framed)return [];let tz='Europe/Berlin';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}return [{type:'web_search_20250305',name:'web_search',max_uses:3,user_location:{type:'approximate',country:'DE',timezone:tz}}];}
 async function viaApi(){const hist=[];for(const m of S.msgs.slice(-HIST())){if(m.r!=='u'&&m.r!=='a')continue;const role=m.r==='u'?'user':'assistant';
   if(hist.length&&hist[hist.length-1].role===role)hist[hist.length-1].content+='\n'+m.t;else hist.push({role,content:m.t});}
  while(hist.length&&hist[0].role!=='user')hist.shift();
  const msgs=hist;const tools=activeTools().map(t=>({name:t.name,description:t.description,input_schema:t.schema}));
- for(let round=0;round<5;round++){
-  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-   body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:700,system:system(),messages:msgs,tools})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){const m=j&&j.error&&j.error.message||('Status '+r.status);throw {api:true,message:r.status===401?'Der API-Schlüssel stimmt nicht. Prüfe ihn im Bereich System.':'Fehler von der KI: '+m};}
-  const text=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+ const web=webTool();
+ for(let round=0;round<7;round++){
+  let r;try{r=await apiCall({model:'claude-haiku-5-5',max_tokens:2000,system:system(),messages:msgs,tools:web.length?[...tools,...web]:tools});}
+  catch(e){if(web.length&&e.status===400&&/web.?search|server.?tool/i.test(e.raw||'')){noWeb=true;web.length=0;logErr('Websuche','deaktiviert: '+e.raw);continue;}throw e;}
+  const j=await r.json().catch(()=>({}));const cont=j.content||[];
+  if(cont.some(b=>b.type==='server_tool_use')){emblem('web');}
+  let li=-1;cont.forEach((b,k)=>{if(b.type!=='text')li=k;});
+  const text=(cont.slice(li+1).filter(b=>b.type==='text').map(b=>b.text).join('').trim())||cont.filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+  if(j.stop_reason==='pause_turn'){msgs.push({role:'assistant',content:cont});continue;}
   if(j.stop_reason!=='tool_use')return text;
-  msgs.push({role:'assistant',content:j.content});
-  const results=[];for(const b of j.content.filter(b=>b.type==='tool_use')){const tl=TOOLS.find(x=>x.name===b.name);let res,err=false;try{res=JSON.stringify(tl?await tl.run(b.input||{}):{error:'unbekannt'})}catch(e){res=String(e&&e.message||e);err=true}results.push({type:'tool_result',tool_use_id:b.id,content:res,is_error:err});}
+  msgs.push({role:'assistant',content:cont});
+  const results=[];for(const b of cont.filter(b=>b.type==='tool_use')){const tl=TOOLS.find(x=>x.name===b.name);let res,err=false;try{res=JSON.stringify(tl?await tl.run(b.input||{}):{error:'unbekannt'})}catch(e){res=String(e&&e.message||e);err=true}results.push({type:'tool_result',tool_use_id:b.id,content:res,is_error:err});}
+  if(!results.length)return text;
   msgs.push({role:'user',content:results});}
  return 'Erledigt.';}
 async function viaSample(text){let out='';
@@ -802,13 +878,14 @@ async function viaSample(text){let out='';
  const r=await sample(`${system()}\n\nBisheriges Gespräch:\n${hist||'(neu)'}\n\nNutzer: ${text}\nAntworte jetzt als ${S.name}.`,{cache:false,modelTier:'quick',
   tools:activeTools().map(t=>({name:t.name,description:t.description,inputSchema:t.schema,execute:t.run})),onText:({text:t})=>{if(t&&t!=='Thinking...'){out=t;showReply(t,true)}}});
  return (r&&r.text)||out;}
-function typeOut(t){return new Promise(res=>{let k=0;const step=()=>{k+=3;showReply(t.slice(0,k),k<t.length);if(k<t.length)setTimeout(step,16);else res()};step();});}
+let typeTok=0;
+function typeOut(t){const my=++typeTok;return new Promise(res=>{let k=0;const step=()=>{if(my!==typeTok)return res();k+=3;showReply(t.slice(0,k),k<t.length);if(k<t.length)setTimeout(step,16);else res()};step();});}
 function localIntent(t){const s=t.toLowerCase();let m;
  if((m=s.match(/timer\s*(?:für|auf|von)?\s*(\d+(?:[.,]\d+)?)\s*(sek|s\b|min|m\b|std|stunde|h\b)/)) || (m=s.match(/(\d+(?:[.,]\d+)?)\s*(sek|min|std|stunde)\w*\s*timer/))){
   const n=parseFloat(m[1].replace(',','.')),u=m[2];const sec=Math.round(n*(/^s/.test(u)?1:/^(std|stunde|h)/.test(u)?3600:60));
   return {tool:'timer_starten',input:{sekunden:sec,name:'Timer'},text:`Timer läuft: ${n} ${/^s/.test(u)?'Sekunden':/^(std|stunde|h)/.test(u)?(n===1?'Stunde':'Stunden'):(n===1?'Minute':'Minuten')}.`};}
  if(/(prüf|pruef|test|check|mess).*(internet|wlan|verbindung)|speedtest|internet.*(prüf|schnell|langsam)/.test(s))return {tool:'internet_pruefen',input:{},fmt:r=>`Ping ${r.ping_ms} Millisekunden, Download ${r.download_mbit} Megabit, Upload ${r.upload_mbit} Megabit. ${r.bewertung}.`};
- if(/meine projekte|zeig.*projekte/.test(s))return {tool:'projekte_zeigen',input:{},fmt:r=>r.length?`Du hast ${r.length} ${r.length===1?'Projekt':'Projekte'}.`:'Du hast noch keine Projekte.'};
+ if(/meine (projekte|sachen|listen|inhalte|notizen)|zeig.*(projekte|listen)/.test(s))return {tool:'projekte_zeigen',input:{},text:'Hier sind deine gespeicherten Sachen.'};
  if(/timer (stoppen|stop|aus|beenden)|stopp? den timer/.test(s))return {tool:'timer_stoppen',input:{},text:'Timer gestoppt.'};
  if(/(wirf|werf|wurf).*(münze|muenze)|münzwurf|kopf oder zahl/.test(s))return {tool:'zufall',input:{art:'muenze'},fmt:r=>`${r.ergebnis}.`};
  if(/würfel|wuerfel/.test(s)){const n=(s.match(/(\d|zwei|drei)\s*würfel/)||[])[1];const k={zwei:2,drei:3}[n]||parseInt(n)||1;return {tool:'zufall',input:{art:'wuerfel',anzahl:k},fmt:r=>r.wuerfe.length>1?`${r.wuerfe.join(' und ')}, zusammen ${r.summe}.`:`Eine ${r.wuerfe[0]}.`};}
@@ -816,22 +893,23 @@ function localIntent(t){const s=t.toLowerCase();let m;
 async function askLocal(text,li){S.msgs.push({r:'u',t:text});save();busy=true;$('#said').textContent=text;showReply('',true);setMode('think');topicStart(text);let out;
  try{const tl=TOOLS.find(x=>x.name===li.tool);const r=await tl.run(li.input);out=li.fmt?li.fmt(r):li.text;}catch(e){out=e.message||'Das hat nicht geklappt.';SFX.err();}
  S.msgs.push({r:'a',t:out});save();busy=false;setMode('idle');say(out);await typeOut(out);render();}
-async function ask(text){text=text.trim();if(!text||busy)return;unlock();hush();closeAll();
+async function ask(text){text=text.trim();if(!text||busy)return;typeTok++;unlock();hush();closeAll();
  {const li=localIntent(text);if(li){askLocal(text,li);return;}}
  S.msgs.push({r:'u',t:text});save();busy=true;$('#said').textContent=text;showReply('',true);setMode('think');topicStart(text);
  if(S.voice==='thorsten'&&!framed)loadThorsten();
  let out='';
  try{if(S.key)out=await viaApi();else if(sample)out=await viaSample(text);
   else out='Mir fehlt noch mein Kern. Trag im Bereich System deinen Anthropic API-Schlüssel ein, dann bin ich voll einsatzbereit.';}
- catch(e){SFX.err();emblem('err');out=e&&e.api?e.message:e&&e.code==='rate_limited'?'Kurze Überlastung. Versuch es gleich noch einmal.':e&&e.code==='not_granted'?'Ich brauche deine Freigabe, um zu antworten. Frag mich noch einmal und bestätige.':navigator.onLine?'Da ist etwas schiefgelaufen. Versuch es bitte noch einmal.':'Keine Internetverbindung.';}
+ catch(e){SFX.err();emblem('err');logErr('Antwort',e&&(e.message||e.code));out=e&&e.api?e.message:e&&e.message&&!e.code?e.message:e&&e.code==='rate_limited'?'Kurze Überlastung. Versuch es gleich noch einmal.':e&&e.code==='not_granted'?'Ich brauche deine Freigabe, um zu antworten. Frag mich noch einmal und bestätige.':navigator.onLine?'Da ist etwas schiefgelaufen. Versuch es bitte noch einmal.':'Keine Internetverbindung.';}
  out=out.replace(/[*#_`]/g,'').trim()||'Erledigt.';
  if(!/Schlüssel|Fehler|schiefgelaufen|Überlastung|Internet/.test(out))SFX.reply();
- S.msgs.push({r:'a',t:out});if(S.msgs.length>200)S.msgs=S.msgs.slice(-200);save();busy=false;setMode('idle');
+ S.msgs.push({r:'a',t:out});if(S.msgs.length>200)S.msgs=S.msgs.slice(-200);save();busy=false;setMode('idle');if(GLB.on&&!placeOpen())globeOff();
  say(out);await typeOut(out);render();}
 
 /* ---------- Panels ---------- */
 function closeAll(){document.querySelectorAll('.panel.on').forEach(p=>p.classList.remove('on'))}
-function openPanel(id){closeAll();SFX.open();if(id==='pShop')setTimeout(renderShop);if(id==='pSet')setTimeout(renderBgs);if(id==='pSet'){$('#sName').value=S.name;$('#sUser').value=S.user;$('#sAbout').value=S.about;$('#sKey').value=S.key;$('#sBuild').value=S.buildModel||'claude-haiku-5-5';$('#sHome').value=S.home||'';$('#sAddr').value=S.addr||'';$('#sElKey').value=S.elKey;$('#sElVoice').value=S.elVoice;$('#sRate').value=S.rate;$('#sSpeak').setAttribute('aria-checked',S.speak);$('#sSfx').setAttribute('aria-checked',S.sfx!==false);fillVoices();}render();$('#'+id).classList.add('on');}
+function renderErr(){let L=[];try{L=JSON.parse(localStorage.getItem('vela.err')||'[]')}catch(e){}$('#errList').textContent=L.length?L.map(x=>new Date(x.t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+x.w+' · '+x.m).join('\n'):'Keine Fehler.';return L;}
+function openPanel(id){closeAll();SFX.open();if(id==='pSet')setTimeout(renderErr);if(id==='pShop')setTimeout(renderShop);if(id==='pSet')setTimeout(renderBgs);if(id==='pSet'){$('#sName').value=S.name;$('#sUser').value=S.user;$('#sAbout').value=S.about;$('#sKey').value=S.key;$('#sBuild').value=S.buildModel||'claude-haiku-5-5';$('#sHome').value=S.home||'';$('#sAddr').value=S.addr||'';$('#sElKey').value=S.elKey;$('#sElVoice').value=S.elVoice;$('#sRate').value=S.rate;$('#sSpeak').setAttribute('aria-checked',S.speak);$('#sSfx').setAttribute('aria-checked',S.sfx!==false);fillVoices();}render();$('#'+id).classList.add('on');}
 function store(){S.name=$('#sName').value.trim()||'Vela';S.user=$('#sUser').value.trim();S.about=$('#sAbout').value.trim().slice(0,800);S.key=$('#sKey').value.trim();S.buildModel=$('#sBuild').value;S.home=$('#sHome').value.trim();S.addr=$('#sAddr').value.trim();S.elKey=$('#sElKey').value.trim();S.elVoice=$('#sElVoice').value.trim();elErr='';S.voice=$('#sVoice').value||'ios:auto';S.rate=+$('#sRate').value||1;save();render();voiceStatus();}
 
 /* ---------- Start ---------- */
@@ -843,8 +921,8 @@ function bootLines(){const n=S.tasks.filter(t=>!t.done).length;
   'Mikrofon: '+(framed?'im Claude-Fenster gesperrt':Rec?'bereit':'nicht verfügbar'),
   'Aufgaben: '+n+' offen'];}
 let bi=0;const BL=bootLines();(function bootLine(){if(bi>=BL.length)return;$('#bootLog').textContent+=(bi?'\n':'')+'> '+BL[bi];bi++;setTimeout(bootLine,300)})();
-function goStart(){if(updActive)return;unlock();startSound();$('#boot').classList.add('gone');booted=true;bootT=performance.now();ripples.push(performance.now()+600);setTimeout(()=>{$('#boot').hidden=true},700);
- const g=greeting()+' Was kann ich für dich tun?';setTimeout(()=>{typeOut(g);say(g)},1500);}
+function goStart(){if(updActive)return;S.activated=true;save();unlock();startSound();$('#boot').classList.add('gone');booted=true;bootT=performance.now();ripples.push(performance.now()+600);setTimeout(()=>{$('#boot').hidden=true},700);
+ const g=greeting()+' Was kann ich für dich tun?',n0=S.msgs.length;setTimeout(()=>{if(busy||S.msgs.length!==n0)return;typeOut(g);say(g)},1500);}
 $('#go').onclick=goStart;
 
 /* ---------- Ereignisse ---------- */
@@ -862,6 +940,8 @@ document.addEventListener('click',e=>{
 $('#add').addEventListener('submit',e=>{e.preventDefault();const v=$('#addIn').value.trim();if(!v)return;$('#addIn').value='';S.tasks.unshift({id:Date.now(),title:v.slice(0,140),due:'',prio:'normal',done:false});S.filter='offen';SFX.ok();save();render();});
 $('#clear').onclick=()=>{S.msgs=[];save();render();toast('Protokoll gelöscht.')};
 $('#sLogout').onclick=()=>{store();S.loggedIn=false;save();closeAll();hush();showLogin();};
+$('#errCopy').onclick=async()=>{const L=renderErr();const t='Vela '+APP_VERSION+'\n'+L.map(x=>new Date(x.t).toISOString()+' '+x.w+': '+x.m).join('\n');try{await navigator.clipboard.writeText(t);toast('Kopiert. Du kannst es jetzt Claude schicken.');}catch(e){toast('Kopieren nicht möglich. Mach einen Screenshot.');}};
+$('#errClear').onclick=()=>{try{localStorage.removeItem('vela.err')}catch(e){}renderErr();};
 $('#sReset').onclick=()=>{store();S.onboarded=0;S.shopSeen=0;save();location.reload();};
 $('#sDone').onclick=()=>{store();closeAll();toast('Gespeichert.')};
 $('#sVoice').onchange=()=>{S.voice=$('#sVoice').value;$('#elCustom').hidden=S.voice!=='el:custom';save();voiceStatus();if(S.voice==='thorsten'&&!framed)loadThorsten();};
@@ -1038,16 +1118,18 @@ function stopAmbient(now){if(!amb)return;const a=amb;amb=null;a.timers.forEach(c
 /* Emblem im Kern */
 const EMB={task:'<path d="M5 6h9M5 12h9M5 18h6"/><path d="M18 14v8M14 18h8"/>',done:'<path d="M4 12.5l5 5L20 6"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',mem:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
  time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',brief:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.6 10.6l2 1.2M19.4 10.6l-2 1.2"/>',weather:'<path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.95A5.6 5.6 0 0 0 6.9 9.8 4.4 4.4 0 0 0 7.5 18.5z"/><path d="M14 3.5v1.6M18.6 5.4l-1.1 1.1M20.5 10h-1.6"/>',err:'<path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/>'};
-let embT=null;function emblem(k){const e=$('#emb');if(!e||!EMB[k])return;e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${EMB[k]}</svg>`;
+let embT=null;function emblem(k){const e=$('#emb');if(!e||!EMB[k])return;if(window.GLB&&GLB.on)return;e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${EMB[k]}</svg>`;
  $('#slot').classList.add('embon');ripples.push(performance.now());ripples.push(performance.now()+180);clearTimeout(embT);embT=setTimeout(()=>$('#slot').classList.remove('embon'),1700);}
 function bumpTasks(){const b=$('[data-open=pTasks]');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}
 function topicStart(text){const s=text.toLowerCase();
  if(/wetter|regen|regnet|schnee|schneit|sonne|temperatur|grad|gewitter|sturm|wind|kalt|warm|hitze|nebel/.test(s)){emblem('weather');SFX.scan();return;}
  if(/briefing|überblick|tagesplan|was steht/.test(s)){emblem('brief');SFX.brief();return;}
+ if(/\bland\b|länder|\bstadt\b|städte|hauptstadt|einwohner|wo liegt|insel|kontinent|sehenswürdig|reise nach|urlaub in|erzähl mir (was |etwas )?(über|von)|was weißt du über/.test(s)){globeOn();return;}
  if(/wie spät|uhrzeit|welcher tag|datum|welches datum/.test(s)){emblem('time');SFX.time();return;}
  if(/aufgabe|merk|erinner|todo|to-do|offen|erledigt|liste/.test(s)){emblem('task');SFX.soft();return;}
  if(/\bbau|programmier|webseite|website|\bapp\b|spiel/.test(s)){emblem('build');SND.sonar();return;}
  if(/internet|wlan|speedtest/.test(s)){emblem('chart');SND.sonar();return;}
+ if(/liste|plan\b|rezept|tabelle|notiz|übersicht|checkliste/.test(s)){emblem('task');SND.page();return;}
  if(/timer|countdown|wie lange noch/.test(s)){emblem('timer');SFX.soft();return;}
  if(/münze|würfel|wuerfel|entscheid|zufall|auslosen/.test(s)){emblem(/würfel|wuerfel/.test(s)?'dice':'coin');SFX.soft();return;}
  if(/euro|dollar|franken|pfund|lira|umrechn|wechselkurs/.test(s)){emblem('money');SFX.soft();return;}
@@ -1066,7 +1148,7 @@ const nf=(v,d=2)=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:d,maximum
 const ICN=(p)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 Object.assign(EMB,{build:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',timer:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
  wiki:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',money:'<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h9"/>',chart:'<path d="M3 17l5-6 4 3 7-8M15 6h4v4"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
- phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',nav:'<path d="M12 2l7 19-7-4-7 4z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'});
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',nav:'<path d="M12 2l7 19-7-4-7 4z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/>',web:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M7.5 11h7M11 4.5c2 2 2 11 0 13"/>'});
 const SND={
  gong(){if(!sfxOk())return;const t=actx.currentTime+.02;[[196,1,.12],[392,.9,.06],[541,.7,.05],[1058,.5,.03]].forEach(([f,d,v])=>tone(f,t,3.4*d,v));[[196,1,.08],[392,.9,.04]].forEach(([f,d,v])=>tone(f,t+1.2,3*d,v));},
  coin(){if(!sfxOk())return;const t=actx.currentTime;for(let i=0;i<9;i++)tone(3200+Math.random()*900,t+i*.13*(1+i*.05),.05,.025);tone(2637,t+1.55,.9,.05);tone(3951,t+1.58,.7,.03);},
@@ -1079,11 +1161,12 @@ const SND={
  page(){sweep(1200,300,.35,.05,2);if(sfxOk())tone(1975.5,actx.currentTime+.3,.6,.035);}};
 let coreFx=null;
 /* Karte */
-function openCard(html){const c=$('#cardv'),app=$('#app');c.innerHTML=html;const was=!c.hidden;c.hidden=false;c.scrollTop=0;if(was)return;SFX.open();
+function openCard(html){const c=$('#cardv'),app=$('#app');c.classList.toggle('place',html.indexOf('data-place')>=0);if(cardAnim){try{cardAnim.cancel()}catch(e){}cardAnim=null;c.hidden=true;}c.innerHTML=html;const was=!c.hidden;c.hidden=false;c.scrollTop=0;if(was)return;SFX.open();
  const o=offIn(c,app),x=slot.x-o.x,y=slot.y-o.y,R=Math.hypot(Math.max(Math.abs(x),Math.abs(c.offsetWidth-x)),Math.max(Math.abs(y),Math.abs(c.offsetHeight-y)));
  try{c.animate([{clipPath:`circle(0px at ${x}px ${y}px)`,opacity:.4},{clipPath:`circle(${R}px at ${x}px ${y}px)`,opacity:1}],{duration:reduce?1:650,easing:'cubic-bezier(.2,.8,.2,1)'});}catch(e){}}
-function closeCard(){const c=$('#cardv');if(c.hidden)return;clearInterval(cdIv);SFX.close();let a=null;try{a=c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(30px) scale(.96)'}],{duration:reduce?1:260,fill:'forwards'});}catch(e){}
- const end=()=>{c.hidden=true;try{a&&a.cancel()}catch(e){}};if(a)a.onfinish=end;else end();}
+let cardAnim=null;
+function closeCard(now){const c=$('#cardv');if(c.hidden)return;if(c.classList.contains('place')){c.classList.remove('place');if(S.view&&S.view.k==='place'){S.view=null;save();}if(!now||!GLB.keep)globeOff();}if(now){try{cardAnim&&cardAnim.cancel()}catch(e){}cardAnim=null;clearInterval(cdIv);c.hidden=true;return;}if(S.view&&S.view.k==='doc'){S.view=null;save();}clearInterval(cdIv);SFX.close();let a=null;try{a=cardAnim=c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(30px) scale(.96)'}],{duration:reduce?1:260,fill:'forwards'});}catch(e){}
+ const end=()=>{if(cardAnim!==a)return;cardAnim=null;c.hidden=true;try{a&&a.cancel()}catch(e){}};if(a)a.onfinish=end;else end();}
 const cHead=(lab,title)=>`<div class="chd"><div><div class="hud">${esc(lab)}</div><h3>${esc(title)}</h3></div><button class="x brk" data-cclose aria-label="Schließen">${ICN('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`;
 function countUp(el,to,fmt,dur=1100){if(!el)return;if(reduce){el.textContent=fmt(to);return;}const t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e);if(k<1&&el.isConnected)requestAnimationFrame(st);};st();}
 const needApp=()=>{if(framed)throw new Error('Im Claude-Fenster ist diese Verbindung gesperrt. In deiner installierten Vela-App funktioniert es.');};
@@ -1181,7 +1264,7 @@ const NT=[
    if(i.art==='muenze'){const s=rnd(2)?'Kopf':'Zahl';await playCoin(s);return {ergebnis:s};}
    if(i.art==='wuerfel'){const n=Math.max(1,Math.min(3,Math.round(i.anzahl||1))),v=Array.from({length:n},()=>rnd(6)+1);await playDice(v);return {wuerfe:v,summe:v.reduce((a,b)=>a+b,0)};}
    const o=(i.optionen||[]).map(String).filter(Boolean).slice(0,12);if(o.length<2)throw new Error('Ich brauche mindestens zwei Möglichkeiten.');const w=o[rnd(o.length)];await playChoice(o,w);return {gewaehlt:w};}},
- {name:'wissen',description:'Schlägt ein Thema, eine Person, einen Ort oder Begriff auf Wikipedia nach und zeigt eine Karte mit Bild.',schema:{type:'object',properties:{thema:{type:'string'}},required:['thema']},run:async i=>{emblem('wiki');return wiki(String(i.thema));}},
+ {name:'wissen',description:'Nur wenn der Nutzer ausdrücklich nachschlagen will oder nach Wikipedia oder einem Bild fragt: zeigt eine Wikipedia-Karte mit Bild. Allgemeine Fragen beantwortest du selbst ohne dieses Werkzeug.',schema:{type:'object',properties:{thema:{type:'string'}},required:['thema']},run:async i=>{emblem('wiki');return wiki(String(i.thema));}},
  {name:'waehrung_umrechnen',description:'Rechnet mit aktuellen EZB-Referenzkursen um. ISO-Codes wie EUR, USD, CHF, GBP, TRY.',schema:{type:'object',properties:{betrag:{type:'number'},von:{type:'string'},nach:{type:'string'}},required:['betrag','von','nach']},run:async i=>{emblem('money');return fx2(i.betrag,i.von,i.nach);}},
  {name:'krypto_kurs',description:'Live-Kurs einer Kryptowährung in Euro mit 24-Stunden-Verlauf.',schema:{type:'object',properties:{coin:{type:'string'}},required:['coin']},run:async i=>{emblem('chart');return crypto2(String(i.coin));}},
  {name:'termin_erstellen',description:'Erstellt einen Kalendertermin, den der Nutzer per Tipp in seinen iPhone-Kalender übernimmt. start und ende als lokale Zeit YYYY-MM-DDTHH:MM.',schema:{type:'object',properties:{titel:{type:'string'},start:{type:'string'},ende:{type:'string'},ort:{type:'string'},notiz:{type:'string'},ganztaegig:{type:'boolean'},erinnerung_minuten:{type:'number'}},required:['titel','start']},run:i=>{emblem('cal');return termin(i);}},
@@ -1201,9 +1284,8 @@ async function analyzePhoto(file){unlock();hush();closeCard();const q=$('#q').va
  let out='';
  try{const im=await prepImage(file);const img=$('#scImg');img.src=im.dataUrl;await new Promise(r=>{if(img.complete)r();else img.onload=r;});fitScan(img);
   const ask2=(q?'Frage des Nutzers zum Foto: '+q+'\n':'')+'Analysiere dieses Foto für den Nutzer. Sag kurz und gut vorlesbar, was darauf ist. Pflanze: Name und ein Pflegetipp. Rechnung oder Beleg: Absender, Betrag, Datum, Fälligkeit. Schild oder fremdsprachiger Text: Inhalt auf Deutsch. Speisekarte: zwei Empfehlungen. Höchstens fünf Sätze, keine Emojis, kein Markdown. Wenn du etwas nicht sicher erkennst, sag das.';
-  if(S.key){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-    body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:600,system:system(),messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:im.b64}},{type:'text',text:ask2}]}]})});
-   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===401?'Der API-Schlüssel stimmt nicht.':'Fehler von der KI: '+(j.error&&j.error.message||r.status));out=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();}
+  if(S.key){const r=await apiCall({model:'claude-haiku-5-5',max_tokens:800,system:system(),messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:im.b64}},{type:'text',text:ask2}]}]});
+   const j=await r.json().catch(()=>({}));out=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();}
   else if(sample){const lim=await sample.limits().catch(()=>({}));if(!lim||!lim.images)throw new Error('Bilder kann ich hier gerade nicht auswerten. Trag unter System deinen API-Schlüssel ein.');
    const r=await sample(system()+'\n\n'+ask2,{images:[im.blob],cache:false,onText:({text})=>{if(text&&text!=='Thinking...')$('#scTxt').textContent=text;}});out=r&&r.text||'';}
   else throw new Error('Mir fehlt noch mein Kern. Trag unter System deinen API-Schlüssel ein.');
@@ -1224,26 +1306,30 @@ let bCur=null,bFront='bfA',bBusy=false,bPending=null,bLastPaint=0;
 function bShow(){$('#bld').hidden=false;$('#bfoot').hidden=true;$('#bedit').hidden=true;$('#bTestX').hidden=true;$('.bbar').hidden=false;}
 function paint(html,force){const now=performance.now();if(!force&&now-bLastPaint<650){bPending=html;return;}bLastPaint=now;bPending=null;
  const back=bFront==='bfA'?'bfB':'bfA',bf=$('#'+back),ff=$('#'+bFront);
- bf.onload=()=>{bf.classList.remove('off');ff.classList.add('off');bFront=back;if(bPending)setTimeout(()=>bPending&&paint(bPending),80);};bf.srcdoc=html;}
+ bf.onload=()=>{bf.classList.remove('off');ff.classList.add('off');bFront=back;setTimeout(()=>{if(ff.classList.contains('off'))ff.removeAttribute('srcdoc');},500);if(bPending)setTimeout(()=>bPending&&paint(bPending),80);};bf.srcdoc=html;}
 function bStatus(t,p){$('#bStat').textContent=t;if(p!=null)$('#bProg').style.width=Math.round(p*100)+'%';}
 function cleanHtml(s){s=String(s||'').replace(/^[\s\S]*?```(?:html)?\s*/i,m=>/<!doctype|<html/i.test(m)?m.replace(/```(?:html)?/i,''):'');const i=s.search(/<!doctype html|<html/i);if(i>0)s=s.slice(i);s=s.replace(/```[\s\S]*$/,'');return s.trim();}
 async function streamClaude(system,user,onText,maxTokens){
- if(S.key){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-   body:JSON.stringify({model:S.buildModel||'claude-haiku-5-5',max_tokens:maxTokens,stream:true,system,messages:[{role:'user',content:user}]})});
-  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?'Der API-Schlüssel stimmt nicht.':'Fehler von der KI: '+(j.error&&j.error.message||r.status));}
-  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',acc='';
-  for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
-   while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
-    if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){acc+=ev.delta.text;onText(acc);}else if(ev.type==='error')throw new Error(ev.error&&ev.error.message||'Fehler beim Bauen');}}
+ if(S.key){let acc='';
+  for(let part=0;part<3;part++){const messages=[{role:'user',content:user}];if(acc)messages.push({role:'assistant',content:acc});
+   const r=await apiCall({model:S.buildModel||'claude-haiku-5-5',max_tokens:maxTokens,stream:true,system,messages});
+   if(!r.body||!r.body.getReader){const j=await r.json();acc+=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');onText(acc);break;}
+   const rd=r.body.getReader(),dec=new TextDecoder();let buf='',stop='';
+   for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+    while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+     if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){acc+=ev.delta.text;onText(acc);}
+     else if(ev.type==='message_delta'&&ev.delta&&ev.delta.stop_reason)stop=ev.delta.stop_reason;
+     else if(ev.type==='error'){logErr('Bauen',ev.error&&ev.error.message);throw new Error(apiMsg(ev.error&&ev.error.type==='overloaded_error'?529:500,ev));}}}
+   if(stop!=='max_tokens')break;acc=acc.replace(/\s+$/,'');}
   return acc;}
- if(sample){const r=await sample(system+'\n\n'+user,{cache:false,modelTier:'default',onText:({text})=>{if(text&&text!=='Thinking...')onText(text)}});return r&&r.text||'';}
+ if(sample){let r;try{r=await sample(system+'\n\n'+user,{cache:false,modelTier:'default',onText:({text})=>{if(text&&text!=='Thinking...')onText(text)}});}catch(e){logErr('Bauen',e.code||e.message);throw new Error(e.code==='rate_limited'?'Gerade zu viele Anfragen.':'Bauen hier nicht möglich. Trag unter System deinen API-Schlüssel ein.');}return r&&r.text||'';}
  throw new Error('Zum Bauen brauche ich meinen Kern. Trag unter System deinen API-Schlüssel ein.');}
 const BSYS=`Du bist ein erstklassiger Web-Entwickler und Designer. Du baust vollständige, sofort lauffähige Web-Apps und Webseiten als EINE einzige HTML-Datei.
 Regeln: Antworte ausschließlich mit dem HTML-Code von <!DOCTYPE html> bis </html>, ohne Erklärung und ohne Markdown. Mobile-first für iPhone (viewport-Meta, große Tippflächen, keine horizontale Scrollleiste), modernes, sauberes Design, Texte auf Deutsch, außer der Nutzer will es anders.
 Reihenfolge im Dokument: zuerst <style> im <head>, dann der sichtbare Inhalt, das <script> ganz am Ende, damit man beim Bauen sofort etwas sieht.
 Keine externen Bilder; nutze CSS, Verläufe, Emojis nur wenn gewünscht, oder Inline-SVG. Externe Skripte und Schriften nur von cdnjs.cloudflare.com, cdn.jsdelivr.net oder fonts.googleapis.com.
 localStorage immer in try/catch verwenden. Keine erfundenen echten Firmen, Personen oder Daten als Fakten ausgeben; Beispielinhalte klar als Beispiele gestalten. Alles muss wirklich funktionieren.`;
-async function build(o){if(bBusy)throw new Error('Ich baue gerade schon etwas.');bBusy=true;closeCard();const base=o.base||null;
+async function build(o){if(bBusy)throw new Error('Ich baue gerade schon etwas.');bBusy=true;closeCard();const base=o.base||null;S.pendingBuild={desc:String(o.desc||''),name:o.name||(base&&base.name)||'',baseId:base&&base.id||null};save();
  const name=String(o.name||(base&&base.name)||'Neues Projekt').slice(0,40);bCur=base?{...base}:{id:Date.now(),name,desc:String(o.desc||''),html:'',created:Date.now()};
  bShow();$('#bName').textContent=name;$('#bstart').hidden=false;$('#bscan').hidden=false;bStatus(base?'Plane die Änderung':'Plane das Projekt',.02);SFX.scan();coreFx={k:'radar',until:performance.now()+4000};
  const user=base?`Hier ist die aktuelle Datei:\n\n${base.html}\n\nÄnderungswunsch des Nutzers: ${o.desc}\n\nGib die vollständige, geänderte Datei zurück.`:`Baue: ${o.desc}\nName des Projekts: ${name}`;
@@ -1251,18 +1337,21 @@ async function build(o){if(bBusy)throw new Error('Ich baue gerade schon etwas.')
  try{const raw=await streamClaude(BSYS,user,acc=>{const html=cleanHtml(acc);if(html.length<40)return;$('#bstart').hidden=true;
    const p=/<script/i.test(html)?'Funktionen':/<body/i.test(html)?'Aufbau':/<style/i.test(html)?'Design':'Struktur';if(p!==phase){phase=p;if(sfxOk())tone(1568,actx.currentTime,.12,.02);}
    bStatus(`Baut: ${phase} · ${Math.round(html.length/1024)} KB`,Math.min(.95,html.length/est));paint(html);},base?32000:16000);
-  const html=cleanHtml(raw);if(!/<html|<body|<div/i.test(html))throw new Error('Das Ergebnis war keine gültige Seite. Versuch es bitte noch einmal.');
+  let html=cleanHtml(raw);if(!/<html|<body|<div/i.test(html)){logErr('Bauen','Ungültig: '+raw.slice(0,120));throw new Error('Das Ergebnis war keine gültige Seite. Versuch es bitte noch einmal.');}
+  if(!/<\/html>\s*$/i.test(html)){if(/<script(?![\s\S]*<\/script>)/i.test(html))html+='\n<'+'/script>';html+='\n<'+'/body><'+'/html>';}
   bCur.html=html;bCur.updated=Date.now();if(!base)bCur.desc=String(o.desc||'');
   const i=PROJ.findIndex(p=>p.id===bCur.id);if(i>=0)PROJ[i]=bCur;else PROJ.unshift(bCur);PROJ=PROJ.slice(0,40);const ok=saveProj();
   paint(html,true);bStatus(ok?'Fertig und gespeichert':'Fertig',1);$('#bscan').hidden=true;$('#bfoot').hidden=false;SFX.done();emblem('done');
   return {name:bCur.name,gespeichert:ok,groesse_kb:Math.round(html.length/1024)};}
- catch(e){$('#bscan').hidden=true;$('#bstart').hidden=true;bStatus(e.message||'Bauen fehlgeschlagen',0);$('#bfoot').hidden=!bCur.html&&!base;if(base){bCur=base;paint(base.html,true);$('#bfoot').hidden=false;}SFX.err();throw e;}
- finally{bBusy=false;}}
-function openProject(p){bCur=p;bShow();$('#bName').textContent=p.name;$('#bstart').hidden=true;$('#bscan').hidden=true;bStatus('Gespeichert am '+new Date(p.updated||p.created).toLocaleDateString('de-DE'),1);paint(p.html,true);$('#bfoot').hidden=false;SFX.open();}
-function showProjects(){openCard(cHead('Bauen','Meine Projekte')+(PROJ.length?PROJ.map((p,i)=>`<div class="prow"><div class="pi"><div class="pn">${esc(p.name)}</div><div class="pd">${esc(new Date(p.updated||p.created).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${Math.round(p.html.length/1024)} KB</div></div><button class="brk" data-popen="${i}">Öffnen</button><button data-pdel="${i}" aria-label="Löschen">${ICN('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`).join(''):'<div class="csub">Noch keine Projekte. Sag zum Beispiel: Bau mir eine Einkaufslisten-App in Dunkelblau.</div>'));}
+ catch(e){logErr('Bauen',e.message);$('#bscan').hidden=true;$('#bstart').hidden=true;bStatus(e.message||'Bauen fehlgeschlagen',0);$('#bfoot').hidden=!bCur.html&&!base;if(base){bCur=base;paint(base.html,true);$('#bfoot').hidden=false;}SFX.err();throw e;}
+ finally{bBusy=false;S.pendingBuild=null;if(bCur&&bCur.html)S.view={k:'proj',id:bCur.id};save();}}
+function openProject(p){bCur=p;S.view={k:'proj',id:p.id};save();bShow();$('#bName').textContent=p.name;$('#bstart').hidden=true;$('#bscan').hidden=true;bStatus('Gespeichert am '+new Date(p.updated||p.created).toLocaleDateString('de-DE'),1);paint(p.html,true);$('#bfoot').hidden=false;SFX.open();}
+function showProjects(){const docs=DOCS.map(d=>`<div class="prow"><div class="pi"><div class="pn">${esc(d.titel)}</div><div class="pd">${esc(d.art||'Inhalt')} · ${esc(new Date(d.updated||d.created).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))}</div></div><button class="brk" data-dopen="${d.id}">Öffnen</button></div>`).join('');
+ const apps=PROJ.map((p,i)=>`<div class="prow"><div class="pi"><div class="pn">${esc(p.name)}</div><div class="pd">App · ${esc(new Date(p.updated||p.created).toLocaleDateString('de-DE',{day:'numeric',month:'short'}))} · ${Math.round(p.html.length/1024)} KB</div></div><button class="brk" data-popen="${i}">Öffnen</button><button data-pdel="${i}" aria-label="Löschen">${ICN('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`).join('');
+ openCard(cHead('Gespeichert','Meine Sachen')+(docs||apps?(docs?`<div class="mhd">Listen, Pläne und Notizen</div>${docs}`:'')+(apps?`<div class="mhd">Apps und Webseiten</div>${apps}`:''):'<div class="csub">Noch nichts gespeichert. Sag zum Beispiel: Mach mir eine Einkaufsliste für Lasagne, oder: Bau mir eine Fitness-App.</div>'));}
 $('#cardv').addEventListener('click',e=>{const o=e.target.closest('[data-popen]');if(o){const p=PROJ[+o.dataset.popen];closeCard();if(p)openProject(p);return;}
  const d=e.target.closest('[data-pdel]');if(d){PROJ.splice(+d.dataset.pdel,1);saveProj();SFX.del();showProjects();}});
-$('#bClose').onclick=()=>{if(bBusy){toast('Ich baue noch. Einen Moment.');return;}$('#bld').hidden=true;SFX.close();};
+$('#bClose').onclick=()=>{if(bBusy){toast('Ich baue noch. Einen Moment.');return;}$('#bld').hidden=true;S.view=null;save();SFX.close();};
 $('#bTest').onclick=()=>{$('.bbar').hidden=true;$('#bfoot').hidden=true;$('#bedit').hidden=true;$('#bTestX').hidden=false;SFX.open();};
 $('#bTestX').onclick=()=>{$('.bbar').hidden=false;$('#bfoot').hidden=false;$('#bTestX').hidden=true;};
 $('#bEdit').onclick=()=>{const f=$('#bedit');f.hidden=!f.hidden;if(!f.hidden)setTimeout(()=>$('#beditIn').focus(),50);};
@@ -1296,6 +1385,192 @@ TOOLS.push(
   run:async i=>{emblem('cam');const q=String(i.projekt||'').toLowerCase();const base=q?PROJ.find(p=>p.name.toLowerCase().includes(q)):null;return build({desc:i.beschreibung,name:i.name,base});}},
  {name:'projekte_zeigen',description:'Zeigt die gespeicherten selbst gebauten Apps und Webseiten.',schema:{type:'object',properties:{}},run:()=>{showProjects();return PROJ.map(p=>p.name);}},
  {name:'internet_pruefen',description:'Misst die echte Internetgeschwindigkeit des Geräts (Ping, Download, Upload) mit Tacho-Anzeige und gibt Tipps.',schema:{type:'object',properties:{}},run:async()=>speedTest()});
+
+/* ---------- Globus ---------- */
+const D2R=Math.PI/180;
+var GLB={k:0,on:false,keep:false,lat0:22,lon0:10,tLat:null,tLon:null,name:'',dots:null,loading:false,cy:null,cr:null,lockT:0,locked:false};
+const GKEY='vela.globe1';
+function globeGrid(){const pts=[];for(let la=-89;la<90;la+=2){const n=Math.max(1,Math.round(180*Math.cos(la*D2R)));for(let i=0;i<n;i++)pts.push([la,-180+(i+.5)*360/n]);}return pts;}
+function globePrep(list){GLB.dots=list.map(([la,lo])=>[Math.sin(la*D2R),Math.cos(la*D2R),lo*D2R]);}
+function topoPolys(t){const tf=t.transform,sc=tf?tf.scale:[1,1],tr=tf?tf.translate:[0,0];
+ const arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(p=>{if(tf){x+=p[0];y+=p[1];}else{x=p[0];y=p[1];}return [x*sc[0]+tr[0],y*sc[1]+tr[1]];});});
+ const ring=r=>{const out=[];r.forEach((ai,k)=>{const a=ai<0?arcs[~ai].slice().reverse():arcs[ai];for(let q=k?1:0;q<a.length;q++)out.push(a[q]);});return out;};
+ const polys=[];
+ const add=rs=>{const rings=rs.map(ring);if(!rings.length||!rings[0].length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of rings[0]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}if(x1-x0>300)return;polys.push({rings,x0,x1,y0,y1});};
+ const geo=g=>{if(!g)return;if(g.type==='GeometryCollection')g.geometries.forEach(geo);else if(g.type==='Polygon')add(g.arcs);else if(g.type==='MultiPolygon')g.arcs.forEach(add);};
+ Object.values(t.objects||{}).forEach(geo);return polys;}
+function inLand(P,x,y){for(const p of P){if(x<p.x0||x>p.x1||y<p.y0||y>p.y1)continue;let c=false;for(const r of p.rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}if(c)return true;}return false;}
+async function globeData(){if(GLB.dots||GLB.loading||framed)return;const grid=globeGrid();
+ try{const c=localStorage.getItem(GKEY);if(c){let k=0;const l=c.split(',').map(s=>grid[k+=parseInt(s,36)]).filter(Boolean);if(l.length>500){globePrep(l);return;}}}catch(e){}
+ GLB.loading=true;
+ try{let j=null;for(const u of ['https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json','https://unpkg.com/world-atlas@2/land-110m.json']){try{const r=await fetch(u);if(r.ok){j=await r.json();break;}}catch(e){}}
+  if(!j||!j.arcs)throw new Error('Kartendaten nicht erreichbar');
+  const polys=topoPolys(j);const idx=[];const step=(i0)=>{const end=Math.min(grid.length,i0+1500);for(let i=i0;i<end;i++){const p=grid[i];if(p[0]<-71||inLand(polys,p[1],p[0]))idx.push(i);}return end;};
+  let i=0;while(i<grid.length){i=step(i);await new Promise(r=>setTimeout(r,0));}
+  if(idx.length<500||idx.length>grid.length*.5)throw new Error('Kartendaten unplausibel');
+  let prev=0;try{localStorage.setItem(GKEY,idx.map(v=>{const d=v-prev;prev=v;return d.toString(36);}).join(','));}catch(e){}
+  globePrep(idx.map(v=>grid[v]));
+ }catch(e){logErr('Globus',e&&e.message||String(e));}finally{GLB.loading=false;}}
+function globeOn(lat,lon,name){globeData();const was=GLB.on;GLB.on=true;$('#app').classList.add('globe');
+ if(typeof lat==='number'&&typeof lon==='number'&&isFinite(lat)&&isFinite(lon)){GLB.tLat=lat;GLB.tLon=lon;GLB.name=name||'';GLB.locked=false;}else if(!was){GLB.tLat=null;GLB.tLon=null;GLB.name='';}
+ if(!was){emblemClear();SND.globe();ripples.push(performance.now());}}
+function globeOff(){$('#app').classList.remove('globe');if(!GLB.on)return;GLB.on=false;GLB.keep=false;}
+function emblemClear(){const e=$('#emb');if(e)e.innerHTML='';}
+const placeOpen=()=>{const c=$('#cardv');return !c.hidden&&c.classList.contains('place');};
+const angD=(a,b)=>((a-b+540)%360)-180;
+function globeStep(dt,t){const tgt=GLB.on?1:0;GLB.k+=(tgt-GLB.k)*Math.min(1,dt*(GLB.on?2.6:3.4));if(!GLB.on&&GLB.k<.002)GLB.k=0;if(GLB.k===0)return;
+ if(GLB.tLat!==null){const f=Math.min(1,dt*2.4),dl=angD(GLB.tLon,GLB.lon0);GLB.lon0+=dl*f;const tl=Math.max(-55,Math.min(55,GLB.tLat*.85));GLB.lat0+=(tl-GLB.lat0)*f;
+  if(!GLB.locked&&Math.abs(dl)<2&&Math.abs(tl-GLB.lat0)<2){GLB.locked=true;GLB.lockT=performance.now();SND.lock();}}
+ else{GLB.lon0-=dt*(mode==='think'?42:9);GLB.lat0+=(18-GLB.lat0)*Math.min(1,dt);}}
+function drawGlobe(t){const k=GLB.k,e=1-Math.pow(1-k,3);let cx=slot.x,cy=slot.y,R=slot.r*.66;
+ if(placeOpen()){const c=$('#cardv'),top=offIn(c,$('#app')).y,lim=Math.max(70,slot.y-slot.r*1.02);const free=top-lim;const rr=Math.max(46,Math.min(R,free/2-26));R=rr;cy=lim+free/2-8;}
+ GLB.cy=GLB.cy===null?cy:GLB.cy+(cy-GLB.cy)*.12;GLB.cr=GLB.cr===null?R:GLB.cr+(R-GLB.cr)*.12;cy=GLB.cy;R=GLB.cr*(.55+.45*e);
+ ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=Math.min(1,k*1.15);
+ // Atmosphäre
+ let g=ctx.createRadialGradient(0,0,R*.92,0,0,R*1.32);g.addColorStop(0,C(.28));g.addColorStop(1,C(0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*1.32,0,7);ctx.fill();
+ // Körper
+ g=ctx.createRadialGradient(-R*.35,-R*.42,R*.05,0,0,R);g.addColorStop(0,'rgba(18,38,50,.97)');g.addColorStop(1,'rgba(2,8,12,.97)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();
+ const la0=GLB.lat0*D2R,lo0=GLB.lon0*D2R,sl0=Math.sin(la0),cl0=Math.cos(la0);
+ const P=(sla,cla,lo)=>{const dl=lo-lo0,cd=Math.cos(dl);return [cla*Math.sin(dl)*R,-(cl0*sla-sl0*cla*cd)*R,sl0*sla+cl0*cla*cd];};
+ ctx.globalCompositeOperation='lighter';
+ // Gradnetz
+ ctx.lineWidth=.8;ctx.strokeStyle=C(.13);ctx.beginPath();
+ for(let la=-60;la<=60;la+=30){const s=Math.sin(la*D2R),c=Math.cos(la*D2R);let pen=false;for(let lo=-180;lo<=180;lo+=5){const p=P(s,c,lo*D2R);if(p[2]>0){pen?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);pen=true;}else pen=false;}}
+ for(let lo=-180;lo<180;lo+=30){let pen=false;for(let la=-90;la<=90;la+=5){const p=P(Math.sin(la*D2R),Math.cos(la*D2R),lo*D2R);if(p[2]>0){pen?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);pen=true;}else pen=false;}}
+ ctx.stroke();
+ // Landpunkte
+ if(GLB.dots){const B=[[],[],[],[]],sz=Math.max(1.1,R/95);for(const d of GLB.dots){const p=P(d[0],d[1],d[2]);if(p[2]<=.02)continue;B[Math.min(3,Math.floor(p[2]*4))].push(p);}
+  B.forEach((arr,b)=>{if(!arr.length)return;ctx.fillStyle=MX(b/3,.22+b*.22);ctx.beginPath();const s=sz*(.7+b*.15);for(const p of arr)ctx.rect(p[0]-s/2,p[1]-s/2,s,s);ctx.fill();});}
+ else{ctx.save();ctx.rotate(t*.6);ctx.setLineDash([2,6]);arc(R*.62,0,Math.PI*2,1,C(.3));ctx.restore();ctx.setLineDash([]);}
+ // Rand mit Glühen
+ ctx.shadowColor=C(.9);ctx.shadowBlur=14;arc(R,0,Math.PI*2,1.3,C(.75));ctx.shadowBlur=0;
+ // Schattenseite
+ ctx.globalCompositeOperation='source-over';g=ctx.createLinearGradient(-R,-R,R,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R-1,0,7);ctx.fill();
+ ctx.globalCompositeOperation='lighter';
+ // HUD-Ring
+ ctx.save();ctx.rotate(t*.08);for(let i=0;i<72;i++){ctx.rotate(Math.PI*2/72);ctx.fillStyle=C(i%6?.25:.7);ctx.fillRect(R*1.12,-.6,i%6?4:8,1.2);}ctx.restore();
+ ctx.save();ctx.rotate(-t*.25);arc(R*1.07,0,1.1,1.6,C2(.75));arc(R*1.07,Math.PI,Math.PI+1.1,1.6,C2(.75));ctx.restore();
+ // Ziel
+ if(GLB.tLat!==null){const p=P(Math.sin(GLB.tLat*D2R),Math.cos(GLB.tLat*D2R),GLB.tLon*D2R);
+  if(p[2]>0){const a=Math.min(1,p[2]*1.6);for(let q=0;q<3;q++){const ph=((t*.8+q/3)%1);ctx.beginPath();ctx.arc(p[0],p[1],4+ph*R*.26,0,7);ctx.strokeStyle=C2(a*.8*(1-ph));ctx.lineWidth=1.4;ctx.stroke();}
+   ctx.shadowColor='#fff';ctx.shadowBlur=12;ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(p[0],p[1],3.4,0,7);ctx.fill();ctx.shadowBlur=0;
+   if(GLB.locked&&GLB.name){const f=Math.min(1,(performance.now()-GLB.lockT)/500)*a,right=p[0]<R*.25,lx=p[0]+(right?1:-1)*R*.34,ly=p[1]-R*.3;
+    ctx.globalCompositeOperation='source-over';ctx.strokeStyle=C(.85*f);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+(right?1:-1)*R*.16,ly);ctx.lineTo(lx,ly);ctx.stroke();
+    ctx.font=`600 ${Math.max(11,R*.11)}px "Chakra Petch",monospace`;ctx.textAlign=right?'left':'right';ctx.fillStyle=`rgba(255,255,255,${f})`;const nm=GLB.name.toUpperCase().slice(0,22);ctx.fillText(nm,lx+(right?4:-4),ly-5);
+    ctx.font=`500 ${Math.max(9,R*.075)}px "Chakra Petch",monospace`;ctx.fillStyle=C(.85*f);ctx.fillText(fmtCo(GLB.tLat,GLB.tLon),lx+(right?4:-4),ly+R*.09+4);}}}
+ ctx.restore();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;}
+const fmtCo=(la,lo)=>`${Math.abs(la).toFixed(2).replace('.',',')}° ${la>=0?'N':'S'}  ${Math.abs(lo).toFixed(2).replace('.',',')}° ${lo>=0?'O':'W'}`;
+Object.assign(SND,{
+ globe(){if(!sfxOk())return;sweep(220,1400,.9,.045,2.4);const t=actx.currentTime;tone(392,t+.05,1.4,.035,'sine',784);tone(1174.7,t+.55,.9,.025);tone(1568,t+.7,.9,.02);},
+ lock(){if(!sfxOk())return;const t=actx.currentTime;tone(1760,t,.12,.035);tone(2349.3,t+.09,.5,.04);tone(3136,t+.16,.6,.02);}});
+setTimeout(()=>{if(!framed)globeData();},6000);
+
+/* ---------- Orte: Länder und Städte ---------- */
+const WP='https://de.wikipedia.org/w/api.php?format=json&origin=*&';
+async function wikiFind(q){const j=await getJSON(WP+'action=query&list=search&srlimit=1&srsearch='+encodeURIComponent(q));const s=j.query&&j.query.search&&j.query.search[0];return s?s.title:null;}
+async function wikiInfo(title){const j=await getJSON(WP+'action=query&redirects=1&prop=extracts|pageimages|coordinates|info|pageprops&ppprop=disambiguation&exintro=1&explaintext=1&exsentences=4&piprop=thumbnail&pithumbsize=960&inprop=url&titles='+encodeURIComponent(title));
+ const pg=Object.values((j.query&&j.query.pages)||{})[0];if(!pg||pg.missing!==undefined||(pg.pageprops&&pg.pageprops.disambiguation!==undefined))return null;
+ return {title:pg.title,text:(pg.extract||'').replace(/\s*\([^()]*\)/,'').replace(/\s+/g,' ').trim(),img:pg.thumbnail&&pg.thumbnail.source,url:pg.fullurl,co:pg.coordinates&&pg.coordinates[0]};}
+const BADIMG=/karte|map|flag|flagge|wappen|coat|coat.of.arms|locator|logo|diagram|plan\b|lagekarte|lageplan|signatur|unterschrift|icon|symbol|grafik|bevölkerung|population|klima|climate|siegel|seal|emblem|commons-|wiktionary|wikivoyage|stub|question|edit/i;
+async function wikiPics(q,max=6){let title=q,info=await wikiInfo(q).catch(()=>null);if(!info){title=await wikiFind(q).catch(()=>null);if(title)info=await wikiInfo(title).catch(()=>null);}if(!info)return null;
+ const pics=[];if(info.img&&/\.jpe?g/i.test(info.img)&&!BADIMG.test(decodeURIComponent(info.img)))pics.push(info.img);
+ if(max>1){try{const j=await getJSON(WP+'action=query&generator=images&gimlimit=40&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=960&titles='+encodeURIComponent(info.title));
+  const list=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.imageinfo&&p.imageinfo[0]).map(p=>({t:p.title,i:p.imageinfo[0]})).filter(x=>x.i.mime==='image/jpeg'&&x.i.width>=640&&x.i.height>=400&&x.i.width/x.i.height<2.6&&!BADIMG.test(x.t));
+  const fn=u=>decodeURIComponent(String(u).split('/').pop()).replace(/^\d+px-/,'').toLowerCase();const have=new Set(pics.map(fn));
+  for(const x of list){const u=x.i.thumburl||x.i.url;if(!u||have.has(fn(u)))continue;have.add(fn(u));pics.push(u);if(pics.length>=max)break;}}catch(e){}}
+ return {...info,pics:pics.slice(0,max)};}
+function fadeImgs(root){root.querySelectorAll('img').forEach(im=>{const ok=()=>im.classList.add('ok');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok,{once:true});im.addEventListener('error',()=>{const g=im.closest('.pgal');im.remove();if(g)placeDots(g);},{once:true});}});}
+async function geoFull(name,cc){const j=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=10&language=de&format=json`);let r=j.results||[];
+ if(cc){const f=r.filter(x=>x.country_code===String(cc).toUpperCase());if(f.length)r=f;}r=r.slice().sort((a,b)=>(b.population||0)-(a.population||0));return r[0]||null;}
+async function nowWeather(lat,lon){const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);const c=j.current;if(!c)return null;return {temp:Math.round(c.temperature_2m),label:wmo(c.weather_code,c.is_day===1).t,tz:j.timezone};}
+async function countryData(name,cc){const F='?fields=name,capital,population,area,currencies,languages,flags,latlng,cca2,translations';
+ const urls=cc?[`https://restcountries.com/v3.1/alpha/${encodeURIComponent(cc)}${F}`]:[];urls.push(`https://restcountries.com/v3.1/translation/${encodeURIComponent(name)}${F}`,`https://restcountries.com/v3.1/name/${encodeURIComponent(name)}${F}`);
+ for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;let j=await r.json();if(!Array.isArray(j))j=[j];if(!j.length)continue;const n=name.toLowerCase();
+   return j.find(c=>[c.name&&c.name.common,c.translations&&c.translations.deu&&c.translations.deu.common].some(v=>v&&v.toLowerCase()===n))||j[0];}catch(e){}}return null;}
+const fmtPop=n=>n>=1e9?nf(n/1e9,1)+' Mrd.':n>=1e6?nf(n/1e6,1)+' Mio.':new Intl.NumberFormat('de-DE').format(n);
+const dn=(type,code)=>{try{return new Intl.DisplayNames(['de'],{type}).of(code)||code}catch(e){return code}};
+const localTime=tz=>{try{return new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:tz})+' Uhr'}catch(e){return ''}};
+async function showPlace(q){needApp();const name=String(q.name||'').trim();if(!name)throw new Error('Kein Ort angegeben.');const art=q.art==='land'?'land':q.art==='stadt'?'stadt':'ort';
+ globeOn();emblemClear();
+ const [wp,cdat,geo]=await Promise.all([
+  wikiPics(q.wiki_titel||name,6).catch(()=>null),
+  art==='land'?countryData(name,q.land_code).catch(()=>null):Promise.resolve(null),
+  art!=='land'?geoFull(name,q.land_code).catch(()=>null):Promise.resolve(null)]);
+ let lat=null,lon=null;if(cdat&&cdat.latlng){[lat,lon]=cdat.latlng;}if(geo){lat=geo.latitude;lon=geo.longitude;}if(lat===null&&wp&&wp.co){lat=wp.co.lat;lon=wp.co.lon;}
+ if(art==='land'&&wp&&wp.co&&cdat){lat=wp.co.lat;lon=wp.co.lon;}
+ const facts=[];let cap=null,wx=null,tz=geo&&geo.timezone;
+ const title=(cdat&&cdat.translations&&cdat.translations.deu&&cdat.translations.deu.common)||(geo&&geo.name)||(wp&&wp.title)||name;
+ if(cdat){cap=cdat.capital&&cdat.capital[0];
+  if(cap)facts.push(['Hauptstadt',cap]);if(cdat.population)facts.push(['Einwohner',fmtPop(cdat.population)]);if(cdat.area)facts.push(['Fläche',new Intl.NumberFormat('de-DE').format(Math.round(cdat.area))+' km²']);
+  const cur=Object.keys(cdat.currencies||{});if(cur.length)facts.push(['Währung',cur.slice(0,2).map(c=>dn('currency',c)+' ('+c+')').join(', ')]);
+  const lg=Object.entries(cdat.languages||{}).slice(0,3).map(([k,v])=>{const d=dn('language',k);return d&&d!==k?d:v;});if(lg.length)facts.push(['Sprachen',lg.join(', ')]);
+  if(cap){const cg=await geoFull(cap,cdat.cca2).catch(()=>null);if(cg){tz=cg.timezone;if(cg.name&&facts[0]&&facts[0][0]==='Hauptstadt'){cap=cg.name;facts[0][1]=cg.name;}wx=await nowWeather(cg.latitude,cg.longitude).catch(()=>null);}}}
+ else if(geo){if(geo.country)facts.push(['Land',geo.country]);if(geo.admin1&&geo.admin1!==geo.name)facts.push(['Region',geo.admin1]);if(geo.population)facts.push(['Einwohner',fmtPop(geo.population)]);if(typeof geo.elevation==='number')facts.push(['Höhe',Math.round(geo.elevation)+' m']);
+  wx=await nowWeather(geo.latitude,geo.longitude).catch(()=>null);}
+ if(tz)facts.push(['Ortszeit',localTime(tz)]);if(wx)facts.push([cdat&&cap?'Wetter in '+cap:'Wetter jetzt',wx.temp+' Grad, '+wx.label]);
+ if(Array.isArray(q.fakten))for(const f of q.fakten.slice(0,6)){const l=String(f&&f.label||'').slice(0,24),w=String(f&&f.wert||'').slice(0,60);if(l&&w&&!facts.some(x=>x[0].toLowerCase()===l.toLowerCase())&&facts.length<10)facts.push([l,w]);}
+ if(lat===null&&!wp&&!facts.length){globeOff();throw new Error('Zu „'+name+'“ habe ich keine Daten gefunden.');}
+ const label=art==='land'?'Land':art==='stadt'?('Stadt'+((geo&&geo.country)?' · '+geo.country:'')):'Ort'+((geo&&geo.country)?' · '+geo.country:'');
+ if(lat!==null)globeOn(lat,lon,title);
+ const flag=cdat&&cdat.flags&&(cdat.flags.svg||cdat.flags.png);
+ const pics=(wp&&wp.pics)||[];const co=lat!==null?fmtCo(lat,lon):'';
+ const close=`<button class="x brk" data-cclose aria-label="Schließen">${ICN('<path d="M6 6l12 12M18 6L6 18"/>')}</button>`;
+ const head=pics.length?`<div class="pgal"><div class="ptrack">${pics.map(u=>`<img alt="" src="${esc(u)}" referrerpolicy="no-referrer" draggable="false">`).join('')}</div><div class="pdots"></div><div class="pov"><div class="hud">${esc(label)}</div><h3>${flag?`<img class="pflag" alt="" src="${esc(flag)}">`:''}${esc(title)}</h3>${co?`<div class="pco">${esc(co)}</div>`:''}</div>${close}</div>`
+  :`<div class="chd pnh"><div><div class="hud">${esc(label)}</div><h3>${flag?`<img class="pflag" alt="" src="${esc(flag)}">`:''}${esc(title)}</h3>${co?`<div class="pco">${esc(co)}</div>`:''}</div>${close}</div>`;
+ const fx=facts.length?`<div class="pfacts">${facts.map(([l,v],i)=>`<div style="--i:${i}"><span class="hud">${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'';
+ const txt=wp&&wp.text?`<div class="ctxt pext">${esc(wp.text.slice(0,700))}</div>`:'';
+ PLC={name:title,url:wp&&wp.url,wx:cap||title};
+ GLB.keep=true;closeCard(true);GLB.keep=false;
+ S.view={k:'place',q:{name,art,land_code:q.land_code||'',wiki_titel:q.wiki_titel||''}};save();
+ openCard(`<div data-place class="plc">${head}${fx}${txt}<div class="dact"><button class="brk" data-pw>Wetter</button><button class="brk" data-pn>Route</button><button class="brk" data-pl${wp&&wp.url?'':' disabled'}>Mehr lesen</button></div></div>`);
+ const c=$('#cardv');fadeImgs(c);const g=c.querySelector('.pgal');if(g){placeDots(g);const tr=g.querySelector('.ptrack');tr.addEventListener('scroll',()=>placeDots(g),{passive:true});}
+ SND.page();
+ return {ort:title,art,koordinaten:co,fakten:Object.fromEntries(facts),kurz:wp&&wp.text?wp.text.slice(0,450):'',bilder:pics.length};}
+let PLC=null;
+function placeDots(g){const tr=g.querySelector('.ptrack'),n=tr?tr.querySelectorAll('img').length:0,d=g.querySelector('.pdots');if(!d)return;if(!n){g.classList.add('empty');d.innerHTML='';return;}const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));d.innerHTML=n>1?Array.from({length:n},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join(''):'';}
+$('#cardv').addEventListener('click',e=>{if(!PLC||!placeOpen())return;
+ if(e.target.closest('[data-pw]')){const n=PLC.wx;closeCard();setTimeout(()=>ask('Wie ist das Wetter in '+n+'?'),280);return;}
+ if(e.target.closest('[data-pn]')){window.open('https://maps.apple.com/?daddr='+encodeURIComponent(PLC.name),'_blank','noopener');return;}
+ if(e.target.closest('[data-pl]')&&PLC.url){window.open(PLC.url,'_blank','noopener');}});
+TOOLS.push({name:'ort_zeigen',description:'Zeigt ein Land, eine Stadt, Insel, Region oder Sehenswürdigkeit: Der Kern wird zum Globus und dreht sich zum Ort, dazu erscheint eine Karte mit Bildergalerie, echten Fakten (Einwohner, Hauptstadt, Währung, Sprachen, Ortszeit, Wetter) und Kurzbeschreibung. Nutze das IMMER bei Fragen zu einem Ort.',
+ schema:{type:'object',properties:{name:{type:'string',description:'Name des Ortes auf Deutsch, z. B. Japan, Paris, Mallorca'},art:{type:'string',enum:['land','stadt','ort']},land_code:{type:'string',description:'ISO-Ländercode mit zwei Buchstaben, z. B. JP, FR, ES'},wiki_titel:{type:'string',description:'Genauer Titel des deutschen Wikipedia-Artikels, z. B. Frankfurt am Main'},fakten:{type:'array',description:'Optional: zusätzliche sichere Fakten, die du sicher weißt',items:{type:'object',properties:{label:{type:'string'},wert:{type:'string'}},required:['label','wert']}}},required:['name','art']},
+ run:i=>showPlace(i)});
+
+/* ---------- Inhalte: Listen, Pläne, Rezepte, Tabellen, Notizen ---------- */
+const DKEY='vela.docs';let DOCS=[];try{DOCS=JSON.parse(localStorage.getItem(DKEY))||[]}catch(e){}
+const saveDocs=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DOCS));return true}catch(e){toast('Speicher voll. Lösch alte Inhalte.');return false}};
+let dCurId=null;
+function docHtml(d){const secs=d.abschnitte||[];let cnt=0,done=0;
+ const body=secs.map((s,si)=>{const head=s.ueberschrift?`<h4>${esc(s.ueberschrift)}</h4>`:'';let inner='';const P=(s.punkte||[]).map(String);
+  if(s.typ==='checkliste'){s.erledigt=s.erledigt||[];cnt+=P.length;inner=P.map((p,i)=>{const on=s.erledigt.includes(i);if(on)done++;return `<button class="dck ${on?'on':''}" data-ck="${si}:${i}" style="--i:${i}"><span class="bx">${on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>':''}</span><span class="tx">${esc(p)}</span></button>`}).join('');}
+  else if(s.typ==='nummeriert')inner=P.map((p,i)=>`<div class="dli" style="--i:${i}"><span class="n">${i+1}</span><span>${esc(p)}</span></div>`).join('');
+  else if(s.typ==='liste')inner=P.map((p,i)=>`<div class="dli" style="--i:${i}"><span class="dot"></span><span>${esc(p)}</span></div>`).join('');
+  else if(s.typ==='tabelle'){const C=(s.spalten||[]).map(String),R=(s.zeilen||[]).map(r=>(r||[]).map(String));inner=`<div class="dtb"><table><thead><tr>${C.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+  else inner=`<div class="dtx">${esc(s.text||P.join('\n'))}</div>`;
+  return `<div class="dsec">${head}${inner}</div>`;}).join('');
+ const prog=cnt?`<div class="csub">${done} von ${cnt} erledigt</div><div class="dprog"><i style="width:${Math.round(done/cnt*100)}%"></i></div>`:'';
+ return cHead(d.art||'Inhalt',d.titel)+(d.img?`<img class="dimg" alt="" src="${esc(d.img)}" referrerpolicy="no-referrer">`:'')+(d.untertitel?`<div class="dsub">${esc(d.untertitel)}</div>`:'')+prog+body+`<div class="dact"><button class="brk" data-dshare>Teilen</button><button class="brk" data-dcopy>Kopieren</button><button class="brk" data-ddel>Löschen</button></div>`;}
+function showDoc(d){dCurId=d.id;S.view={k:'doc',id:d.id};save();openCard(docHtml(d));fadeImgs($('#cardv'));}
+function docText(d){return d.titel+'\n'+(d.abschnitte||[]).map(s=>(s.ueberschrift?'\n'+s.ueberschrift+'\n':'\n')+(s.typ==='tabelle'?[(s.spalten||[]).join(' | '),...(s.zeilen||[]).map(r=>r.join(' | '))].join('\n'):s.typ==='text'?(s.text||''):(s.punkte||[]).map((p,i)=>(s.typ==='checkliste'?((s.erledigt||[]).includes(i)?'☑ ':'☐ '):s.typ==='nummeriert'?(i+1)+'. ':'• ')+p).join('\n'))).join('\n');}
+$('#cardv').addEventListener('click',async e=>{const d=DOCS.find(x=>x.id===dCurId);
+ const ck=e.target.closest('[data-ck]');if(ck&&d){const [si,i]=ck.dataset.ck.split(':').map(Number);const s=d.abschnitte[si];s.erledigt=s.erledigt||[];const k=s.erledigt.indexOf(i);if(k>=0){s.erledigt.splice(k,1);SFX.soft();}else{s.erledigt.push(i);SFX.done();}d.updated=Date.now();saveDocs();
+  const top=$('#cardv').scrollTop;$('#cardv').innerHTML=docHtml(d);$('#cardv').querySelectorAll('.dck,.dli').forEach(x=>x.style.animation='none');$('#cardv').scrollTop=top;return;}
+ if(e.target.closest('[data-dshare]')&&d){try{await navigator.share({title:d.titel,text:docText(d)});}catch(err){if(!err||err.name!=='AbortError')toast('Teilen ist hier nicht möglich.');}return;}
+ if(e.target.closest('[data-dcopy]')&&d){try{await navigator.clipboard.writeText(docText(d));toast('Kopiert.');}catch(err){toast('Kopieren nicht möglich.');}return;}
+ if(e.target.closest('[data-ddel]')&&d){DOCS=DOCS.filter(x=>x.id!==d.id);saveDocs();SFX.del();S.view=null;save();closeCard();toast('Gelöscht.');return;}
+ const op=e.target.closest('[data-dopen]');if(op){const x=DOCS.find(y=>y.id===+op.dataset.dopen);if(x)showDoc(x);}});
+const SEC_SCHEMA={type:'object',properties:{ueberschrift:{type:'string'},typ:{type:'string',enum:['checkliste','liste','nummeriert','tabelle','text']},punkte:{type:'array',items:{type:'string'}},spalten:{type:'array',items:{type:'string'}},zeilen:{type:'array',items:{type:'array',items:{type:'string'}}},text:{type:'string'}},required:['typ']};
+TOOLS.push(
+ {name:'inhalt_erstellen',description:'Erstellt eine saubere, gespeicherte Ansicht in der App: Einkaufsliste, Checkliste, To-do-Liste, Packliste, Rezept, Trainingsplan, Lernplan, Tagesplan, Tabelle, Vergleich, Übersicht, Notiz. Nutze das IMMER, wenn der Nutzer etwas Strukturiertes will, statt es als Text zu schreiben. Zum Ändern einer bestehenden Ansicht: ersetzt mit deren Titel angeben und die komplette neue Fassung senden.',
+  schema:{type:'object',properties:{titel:{type:'string'},art:{type:'string',description:'Kurzes Etikett, z. B. Einkaufsliste, Rezept, Plan, Tabelle, Notiz'},untertitel:{type:'string'},bild:{type:'string',description:'Optional: Wikipedia-Artikeltitel für ein passendes Titelbild, z. B. Lasagne oder Rom'},abschnitte:{type:'array',items:SEC_SCHEMA},ersetzt:{type:'string',description:'Titel einer bestehenden Ansicht, die ersetzt werden soll'}},required:['titel','abschnitte']},
+  run:i=>{const q=String(i.ersetzt||'').toLowerCase();const old=q?DOCS.find(d=>d.titel.toLowerCase().includes(q)):null;
+   const secs=(Array.isArray(i.abschnitte)?i.abschnitte:[]).slice(0,20).map(s=>({ueberschrift:s.ueberschrift?String(s.ueberschrift).slice(0,80):'',typ:['checkliste','liste','nummeriert','tabelle','text'].includes(s.typ)?s.typ:'liste',punkte:Array.isArray(s.punkte)?s.punkte.slice(0,80).map(x=>String(x).slice(0,300)):[],spalten:Array.isArray(s.spalten)?s.spalten.slice(0,8).map(String):[],zeilen:Array.isArray(s.zeilen)?s.zeilen.slice(0,60).map(r=>Array.isArray(r)?r.slice(0,8).map(String):[]):[],text:s.text?String(s.text).slice(0,4000):''}));
+   if(old){secs.forEach(s=>{const os=old.abschnitte.find(o=>o.typ==='checkliste'&&o.ueberschrift===s.ueberschrift);if(os&&s.typ==='checkliste')s.erledigt=(os.erledigt||[]).map(k=>os.punkte[k]).map(t=>s.punkte.indexOf(t)).filter(k=>k>=0);});}
+   const d={id:old?old.id:Date.now(),titel:String(i.titel).slice(0,80),art:String(i.art||'Inhalt').slice(0,30),untertitel:i.untertitel?String(i.untertitel).slice(0,160):'',abschnitte:secs,created:old?old.created:Date.now(),updated:Date.now(),bild:i.bild?String(i.bild).slice(0,80):(old&&old.bild)||'',img:old&&old.bild===i.bild?old.img:''};if(!i.bild&&old)d.img=old.img;
+   DOCS=DOCS.filter(x=>x.id!==d.id);DOCS.unshift(d);DOCS=DOCS.slice(0,80);const ok=saveDocs();SND.page();emblem('task');closeCard(true);showDoc(d);if(d.bild&&!d.img&&!framed)wikiPics(d.bild,1).then(r=>{const u=r&&r.pics[0];if(!u)return;d.img=u;saveDocs();if(dCurId===d.id&&!$('#cardv').hidden&&!$('#cardv').classList.contains('place')){const top=$('#cardv').scrollTop;$('#cardv').innerHTML=docHtml(d);fadeImgs($('#cardv'));$('#cardv').scrollTop=top;}}).catch(()=>{});return {gespeichert:ok,titel:d.titel,geaendert:!!old};}},
+ {name:'inhalte_zeigen',description:'Zeigt alle gespeicherten Listen, Pläne, Notizen und gebauten Apps.',schema:{type:'object',properties:{}},run:()=>{showProjects();return {inhalte:DOCS.map(d=>d.titel),apps:PROJ.map(p=>p.name)};}});
+function docsContext(){const cur=DOCS.find(d=>d.id===dCurId&&!$('#cardv').hidden)||DOCS[0];if(!cur)return '';
+ const list=DOCS.slice(0,10).map(d=>d.titel).join(', ');return `\nGespeicherte Ansichten: ${list}.\n${cur?'Zuletzt geöffnet ('+cur.titel+'): '+JSON.stringify(cur.abschnitte.map(s=>({ueberschrift:s.ueberschrift,typ:s.typ,punkte:s.punkte,spalten:s.spalten,zeilen:s.zeilen,text:s.text}))).slice(0,3500):''}`;}
 
 /* ---------- Hintergrund ---------- */
 const BGS={tiefsee:['Tiefsee','radial-gradient(120% 70% at 50% 42%,#0a1a24 0,#03070a 70%)'],
@@ -1449,17 +1724,28 @@ async function install(){installing=true;$('#onb').hidden=true;$('#inst').hidden
 $('#launch').onclick=()=>{buildP=null;$('#inst').hidden=true;$('#boot').hidden=true;showLogin(()=>{$('#app').classList.remove('setup');goStart();});};
 if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classList.add('setup');onSlide();}
 else if(!S.loggedIn||isLocked())showLogin();
+else if(S.activated)autoResume();
+function autoResume(){$('#boot').hidden=true;booted=true;bootT=performance.now()-1200;render();
+ const once=()=>{unlock();document.removeEventListener('pointerdown',once,true);};document.addEventListener('pointerdown',once,true);
+ setTimeout(()=>{const v=S.view;if(S.pendingBuild){const pb=S.pendingBuild;openCard(cHead('Bauen','Bau unterbrochen')+`<div class="ctxt">Der Bau von „${esc(pb.name||'deinem Projekt')}“ wurde unterbrochen, weil die App geschlossen wurde.</div><button class="cact" id="pbGo">Neu bauen</button><button class="cact ghost" id="pbNo">Verwerfen</button>`);
+   $('#pbGo').onclick=()=>{const base=pb.baseId?PROJ.find(p=>p.id===pb.baseId):null;closeCard();build({desc:pb.desc,name:pb.name,base}).catch(e=>toast(e.message));};$('#pbNo').onclick=()=>{S.pendingBuild=null;save();closeCard();};}
+  else if(v&&v.k==='proj'){const p=PROJ.find(x=>x.id===v.id);if(p)openProject(p);}
+  else if(v&&v.k==='doc'){const d=DOCS.find(x=>x.id===v.id);if(d)showDoc(d);}
+  else if(v&&v.k==='place'&&v.q){showPlace(v.q).catch(()=>{S.view=null;save();});}},400);}
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.6.0';
+const APP_NOTES=["Fragst du nach einem Land oder einer Stadt, wird der Kern zum Globus und zeigt den Ort","Ortskarte mit Bildergalerie, Flagge, Einwohnern, Ortszeit und aktuellem Wetter","Vela sucht jetzt selbst im Internet nach aktuellen Infos","Listen können ein passendes Titelbild bekommen","Updates brauchen ab jetzt nur noch die Datei index.html"];
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;var updActive=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
 async function checkUpdate(){if(!S.onboarded||!S.loggedIn||updBusy)return;updChecked=Date.now();
  if(!S.lastVer){S.lastVer=APP_VERSION;save();}
- let rv=null;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)rv=await r.json();}catch(e){}
+ const rv=await remoteVer();
  if(rv&&rv.version&&vNewer(rv.version,APP_VERSION)){updRemote=rv;showUpd();return;}
- if(vNewer(APP_VERSION,S.lastVer)){updRemote=rv&&rv.version===APP_VERSION?rv:{version:APP_VERSION,notes:[]};showUpd();}}
+ if(vNewer(APP_VERSION,S.lastVer)){updRemote=rv&&rv.version===APP_VERSION?rv:{version:APP_VERSION,notes:APP_NOTES};showUpd();}}
+async function remoteVer(){try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(r.ok){const x=await r.text();const m=x.match(/APP_VERSION='([\d.]+)'/);if(m){let notes=[];const n=x.match(/const APP_NOTES=(\[.*?\]);/);if(n)try{notes=JSON.parse(n[1])}catch(e){}return {version:m[1],notes};}}}catch(e){}
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json();}catch(e){}return null;}
 function showUpd(){updActive=true;hush();stopAmbient(true);const u=$('#upd'),rv=updRemote;$('#updV').textContent=`Version ${S.lastVer||APP_VERSION} auf ${rv.version}`;
  $('#updNotes').innerHTML=(rv.notes||[]).slice(0,8).map(n=>`<li>${esc(n)}</li>`).join('')||'<li>Verbesserungen und Fehlerbehebungen</li>';
  $('#updAsk').hidden=false;$('#updRun').hidden=true;u.hidden=false;SFX.open();emblem('brief');}
