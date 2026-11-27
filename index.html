@@ -340,6 +340,38 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
  .app.rotR{transform:translateX(100vw) rotate(90deg)}
  .layer,.panel,#login,#lock,#upd,#onb,#inst,#scan{padding-top:calc(max(env(safe-area-inset-left),env(safe-area-inset-right)) + 12px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)!important}
 }
+#bld{position:absolute;inset:0;z-index:9;background:#05090c;display:flex;flex-direction:column}
+#bld[hidden]{display:none}
+#bld iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;transition:opacity .35s}
+#bld iframe.off{opacity:0;pointer-events:none}
+.bbar{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:3;padding:10px 12px;background-color:rgba(3,10,14,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px}
+.bbar .bt{flex:1;min-width:0}.bbar .bn{font:600 14px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar .bs{font-size:12px;color:rgb(var(--c));font-family:var(--hud);letter-spacing:.06em}
+.bprog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(var(--c),.15)}.bprog i{display:block;height:100%;width:0;background:rgb(var(--c));box-shadow:0 0 10px rgb(var(--c));transition:width .4s}
+.bfoot{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;background-color:rgba(3,10,14,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bfoot[hidden]{display:none}
+.bfoot button{height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:500 10px var(--hud);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.bfoot button svg{width:19px;height:19px;color:rgb(var(--c))}
+.bedit{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:4;display:flex;gap:6px;padding:8px;background-color:rgba(3,10,14,.95)}
+.bedit[hidden]{display:none}
+.bedit input{flex:1;height:48px;padding:0 12px;outline:none}
+.bscan{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bscan[hidden]{display:none}
+.bscan::before{content:"";position:absolute;left:0;right:0;height:120px;background:linear-gradient(transparent,rgba(var(--c),.22),rgba(var(--c),.6) 96%,transparent);animation:bscan 1.8s linear infinite}
+.bscan::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(var(--c),.35) 1px,transparent 1.5px) 0 0/24px 24px;opacity:.25;animation:scg 1.2s ease-in-out infinite alternate}
+@keyframes bscan{from{top:-120px}to{top:100%}}
+.bstart{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:var(--mut);font:500 13px var(--hud);letter-spacing:.14em;text-transform:uppercase;background:radial-gradient(60% 40% at 50% 45%,rgba(var(--c),.12),transparent 70%),#05090c}
+.bstart[hidden]{display:none}
+.bstart b{display:block;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;border:2px solid rgba(var(--c),.25);border-top-color:rgb(var(--c));animation:spin 1s linear infinite}
+#bTestX{position:absolute;z-index:5;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+#bTestX[hidden]{display:none}
+.prow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(var(--c),.15)}.prow:last-child{border:0}
+.prow .pi{flex:1;min-width:0}.prow .pn{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .pd{font-size:12px;color:var(--mut)}
+.prow button{height:40px;padding:0 12px;font:500 11px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:rgb(var(--c))}
+.gauge{width:100%;max-width:300px;display:block;margin:4px auto 0}
+.sprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center}
+.sprow div{border:1px solid var(--line);padding:8px 4px}.sprow b{display:block;font:500 22px var(--hud);color:#fff;font-variant-numeric:tabular-nums}.sprow small{font:500 10px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tips{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes blink{50%{opacity:0}}
@@ -408,6 +440,7 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
     <label class="l hud" for="sHome">Heimatort für das Wetter</label><input class="field brk" id="sHome" placeholder="Zum Beispiel Hamburg" maxlength="60" autocomplete="off">
     <label class="l hud" for="sAddr">Zuhause-Adresse für die Navigation</label><input class="field brk" id="sAddr" placeholder="Straße, Hausnummer, Ort" maxlength="120" autocomplete="off">
     <label class="l hud" for="sAbout">Was er über dich wissen soll</label><textarea class="field brk" id="sAbout" placeholder="Zum Beispiel: Ich arbeite im Schichtdienst, trainiere dienstags und donnerstags, mag kurze Antworten."></textarea>
+    <label class="l hud" for="sBuild">Qualität beim Bauen</label><select class="field brk" id="sBuild"><option value="claude-haiku-5-5">Schnell und günstig (etwa 1 Cent pro App)</option><option value="claude-sonnet-5-5">Beste Qualität (etwa 10 bis 30 Cent pro App)</option></select>
     <label class="l hud" for="sKey">Anthropic API-Schlüssel</label><input class="field brk" id="sKey" type="password" placeholder="sk-ant-..." autocomplete="off">
     <div class="tip brk">Der Schlüssel macht Vela außerhalb von Claude zur echten KI. Du bekommst ihn unter console.anthropic.com. Er bleibt nur auf diesem Gerät gespeichert.</div>
     <button class="wide fill" id="sDone">Speichern</button>
@@ -423,6 +456,12 @@ html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
     <div id="sw"></div>
     <button class="wide fill" id="later" style="margin-top:18px">Fertig</button>
   </div></div>
+<div id="bld" hidden><iframe id="bfA" class="off" title="Vorschau" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe><iframe id="bfB" class="off" title="Vorschau" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+  <div class="bstart" id="bstart"><div><b></b>Vela baut</div></div><div class="bscan" id="bscan" hidden></div>
+  <div class="bbar brk"><div class="bt"><div class="bn" id="bName">Projekt</div><div class="bs" id="bStat"></div></div><button class="x" id="bClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bprog"><i id="bProg"></i></div></div>
+  <form class="bedit brk" id="bedit" hidden><input class="brk" id="beditIn" placeholder="Was soll ich ändern?" autocomplete="off"><button class="ib send" aria-label="Ändern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+  <div class="bfoot brk" id="bfoot" hidden><button id="bTest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6"/></svg>Testen</button><button id="bEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Ändern</button><button id="bShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Teilen</button><button id="bList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Projekte</button></div>
+  <button id="bTestX" hidden aria-label="Test beenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="cardv" class="brk" hidden></div>
 <div id="scan" hidden><div class="scbox"><div class="scw brk"><img id="scImg" alt=""><div class="scg"></div><i class="scl"></i></div></div><div class="scres brk"><div class="hud" id="scSt">Analysiere</div><div id="scTxt"></div></div><button class="wxclose" id="scClose" aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="wx" id="pWeather" hidden><canvas id="wxfx"></canvas><div class="wxs" id="wxs"></div><button class="wxclose" id="wxClose" aria-label="Wetter schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -716,7 +755,7 @@ function render(){
  ringTxt=(nm+' // PERSÖNLICHER ASSISTENT // SYSTEM AKTIV // ').repeat(2);
  const open=S.tasks.filter(t=>!t.done).length;$('#rTasks').textContent=open+' offen';$('#badge').hidden=!open;$('#badge').textContent=open;
  if(!busy){const rv=[...S.msgs].reverse();const a=rv.find(m=>m.r==='a'),u=rv.find(m=>m.r==='u');$('#said').textContent=u?u.t:'';if(booted)showReply(a?a.t:greeting()+' Was kann ich für dich tun?');}
- $('#chips').innerHTML=(S.timer?'<button class="brk" data-act="tstop">Timer stoppen</button>':'')+['Briefing für heute','Wie ist das Wetter?','Timer 5 Minuten','Wirf eine Münze','Bitcoin-Kurs','Was ist offen?'].map(s=>`<button class="brk" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+ $('#chips').innerHTML=(S.timer?'<button class="brk" data-act="tstop">Timer stoppen</button>':'')+['Briefing für heute','Bau mir eine App','Internet prüfen','Wie ist das Wetter?','Timer 5 Minuten','Meine Projekte'].map(s=>`<button class="brk" data-s="${esc(s)}">${esc(s)}</button>`).join('');
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.filter));
  const ls=S.tasks.filter(t=>S.filter==='erledigt'?t.done:!t.done);
  $('#tlist').innerHTML=ls.length?ls.map(t=>`<div class="row brk ${t.done?'done':''}" data-id="${t.id}"><button class="sq" data-a="tog" aria-label="Erledigt">${t.done?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>':''}</button><div class="t">${esc(t.title)}<span class="m">${t.prio==='hoch'?'<span class="hi">Hoch</span> ':''}${esc(t.due)}</span></div><button class="x" data-a="del" aria-label="Löschen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join(''):`<div class="empty hud">${S.filter==='erledigt'?'Noch nichts erledigt':'Keine offenen Aufgaben'}</div>`;
@@ -739,7 +778,7 @@ function system(){const now=new Date();const open=S.tasks.filter(t=>!t.done).map
 Regeln: Antworte auf Deutsch. Deine Antwort wird laut vorgelesen: höchstens drei kurze Sätze, außer er will ausdrücklich mehr. Keine Emojis, kein Markdown, keine Listenzeichen, schreibe Zahlen und Uhrzeiten so, dass man sie gut vorlesen kann.
 Wenn er dir etwas zum Erledigen oder Merken gibt, nutze aufgabe_anlegen. Wenn er sagt, etwas sei erledigt, nutze aufgabe_erledigen. Bei "Briefing" fasse Tageszeit, offene Aufgaben und Prioritäten knapp zusammen.
 Du kannst auf dem iPhone keine Apps bedienen, nicht anrufen, keine Nachrichten senden und keine Kalendereinträge machen. Sag das ehrlich in einem Satz und biete an, es als Aufgabe festzuhalten.
-Deine Werkzeuge: Timer und Countdowns, Münze, Würfel und Zufallsauswahl, Wikipedia-Wissen, Währungsumrechnung mit EZB-Kursen, Krypto-Kurse, Kalendertermine (der Nutzer bestätigt am iPhone), Anrufe und Nachrichten vorbereiten (nur mit Nummern, die er dir nennt; er tippt selbst auf Anrufen oder Senden), Navigation mit Apple Karten. Fotos analysiert er über den Kamera-Knopf neben dem Eingabefeld. Nutze die Werkzeuge statt zu raten und nenne nur Werte aus ihren Ergebnissen. Bei Zufall erst das Werkzeug, dann das Ergebnis nennen. Für jede Wetterfrage nutze wetter_anzeigen und nenne nur Werte aus dessen Ergebnis; das Dashboard erscheint dabei von selbst, sag also nur kurz das Wichtigste. Schlägt es fehl, sag ehrlich warum. Du hast keinen Live-Zugriff auf Nachrichten, Kurse oder seinen Kalender. Erfinde niemals Termine, Aufgaben, Fakten oder Ereignisse; nenne nur, was in den offenen Aufgaben steht oder was er dir gesagt hat.
+Deine Werkzeuge: Apps, Spiele, Tools und Webseiten bauen und ändern mit Live-Vorschau (app_bauen; frag kurz nach, wenn die Beschreibung zu dünn ist, sonst bau direkt), Internetgeschwindigkeit messen (internet_pruefen), Timer und Countdowns, Münze, Würfel und Zufallsauswahl, Wikipedia-Wissen, Währungsumrechnung mit EZB-Kursen, Krypto-Kurse, Kalendertermine (der Nutzer bestätigt am iPhone), Anrufe und Nachrichten vorbereiten (nur mit Nummern, die er dir nennt; er tippt selbst auf Anrufen oder Senden), Navigation mit Apple Karten. Fotos analysiert er über den Kamera-Knopf neben dem Eingabefeld. Nutze die Werkzeuge statt zu raten und nenne nur Werte aus ihren Ergebnissen. Bei Zufall erst das Werkzeug, dann das Ergebnis nennen. Für jede Wetterfrage nutze wetter_anzeigen und nenne nur Werte aus dessen Ergebnis; das Dashboard erscheint dabei von selbst, sag also nur kurz das Wichtigste. Schlägt es fehl, sag ehrlich warum. Du hast keinen Live-Zugriff auf Nachrichten, Kurse, E-Mails oder seinen Kalender. Frag nie nach Passwörtern oder Zugangsdaten von anderen Diensten. Erfinde niemals Termine, Aufgaben, Fakten oder Ereignisse; nenne nur, was in den offenen Aufgaben steht oder was er dir gesagt hat.
 Jetzt: ${now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${now.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.
 ${S.about?'Über den Nutzer: '+S.about+'\n':''}${S.premium&&S.memory.length?'Was du dir gemerkt hast:\n- '+S.memory.join('\n- ')+'\nNutze merken, wenn er dir Neues über sich erzählt.\n':''}Offene Aufgaben:
 ${open}`;}
@@ -768,6 +807,8 @@ function localIntent(t){const s=t.toLowerCase();let m;
  if((m=s.match(/timer\s*(?:für|auf|von)?\s*(\d+(?:[.,]\d+)?)\s*(sek|s\b|min|m\b|std|stunde|h\b)/)) || (m=s.match(/(\d+(?:[.,]\d+)?)\s*(sek|min|std|stunde)\w*\s*timer/))){
   const n=parseFloat(m[1].replace(',','.')),u=m[2];const sec=Math.round(n*(/^s/.test(u)?1:/^(std|stunde|h)/.test(u)?3600:60));
   return {tool:'timer_starten',input:{sekunden:sec,name:'Timer'},text:`Timer läuft: ${n} ${/^s/.test(u)?'Sekunden':/^(std|stunde|h)/.test(u)?(n===1?'Stunde':'Stunden'):(n===1?'Minute':'Minuten')}.`};}
+ if(/(prüf|pruef|test|check|mess).*(internet|wlan|verbindung)|speedtest|internet.*(prüf|schnell|langsam)/.test(s))return {tool:'internet_pruefen',input:{},fmt:r=>`Ping ${r.ping_ms} Millisekunden, Download ${r.download_mbit} Megabit, Upload ${r.upload_mbit} Megabit. ${r.bewertung}.`};
+ if(/meine projekte|zeig.*projekte/.test(s))return {tool:'projekte_zeigen',input:{},fmt:r=>r.length?`Du hast ${r.length} ${r.length===1?'Projekt':'Projekte'}.`:'Du hast noch keine Projekte.'};
  if(/timer (stoppen|stop|aus|beenden)|stopp? den timer/.test(s))return {tool:'timer_stoppen',input:{},text:'Timer gestoppt.'};
  if(/(wirf|werf|wurf).*(münze|muenze)|münzwurf|kopf oder zahl/.test(s))return {tool:'zufall',input:{art:'muenze'},fmt:r=>`${r.ergebnis}.`};
  if(/würfel|wuerfel/.test(s)){const n=(s.match(/(\d|zwei|drei)\s*würfel/)||[])[1];const k={zwei:2,drei:3}[n]||parseInt(n)||1;return {tool:'zufall',input:{art:'wuerfel',anzahl:k},fmt:r=>r.wuerfe.length>1?`${r.wuerfe.join(' und ')}, zusammen ${r.summe}.`:`Eine ${r.wuerfe[0]}.`};}
@@ -790,8 +831,8 @@ async function ask(text){text=text.trim();if(!text||busy)return;unlock();hush();
 
 /* ---------- Panels ---------- */
 function closeAll(){document.querySelectorAll('.panel.on').forEach(p=>p.classList.remove('on'))}
-function openPanel(id){closeAll();SFX.open();if(id==='pShop')setTimeout(renderShop);if(id==='pSet')setTimeout(renderBgs);if(id==='pSet'){$('#sName').value=S.name;$('#sUser').value=S.user;$('#sAbout').value=S.about;$('#sKey').value=S.key;$('#sHome').value=S.home||'';$('#sAddr').value=S.addr||'';$('#sElKey').value=S.elKey;$('#sElVoice').value=S.elVoice;$('#sRate').value=S.rate;$('#sSpeak').setAttribute('aria-checked',S.speak);$('#sSfx').setAttribute('aria-checked',S.sfx!==false);fillVoices();}render();$('#'+id).classList.add('on');}
-function store(){S.name=$('#sName').value.trim()||'Vela';S.user=$('#sUser').value.trim();S.about=$('#sAbout').value.trim().slice(0,800);S.key=$('#sKey').value.trim();S.home=$('#sHome').value.trim();S.addr=$('#sAddr').value.trim();S.elKey=$('#sElKey').value.trim();S.elVoice=$('#sElVoice').value.trim();elErr='';S.voice=$('#sVoice').value||'ios:auto';S.rate=+$('#sRate').value||1;save();render();voiceStatus();}
+function openPanel(id){closeAll();SFX.open();if(id==='pShop')setTimeout(renderShop);if(id==='pSet')setTimeout(renderBgs);if(id==='pSet'){$('#sName').value=S.name;$('#sUser').value=S.user;$('#sAbout').value=S.about;$('#sKey').value=S.key;$('#sBuild').value=S.buildModel||'claude-haiku-5-5';$('#sHome').value=S.home||'';$('#sAddr').value=S.addr||'';$('#sElKey').value=S.elKey;$('#sElVoice').value=S.elVoice;$('#sRate').value=S.rate;$('#sSpeak').setAttribute('aria-checked',S.speak);$('#sSfx').setAttribute('aria-checked',S.sfx!==false);fillVoices();}render();$('#'+id).classList.add('on');}
+function store(){S.name=$('#sName').value.trim()||'Vela';S.user=$('#sUser').value.trim();S.about=$('#sAbout').value.trim().slice(0,800);S.key=$('#sKey').value.trim();S.buildModel=$('#sBuild').value;S.home=$('#sHome').value.trim();S.addr=$('#sAddr').value.trim();S.elKey=$('#sElKey').value.trim();S.elVoice=$('#sElVoice').value.trim();elErr='';S.voice=$('#sVoice').value||'ios:auto';S.rate=+$('#sRate').value||1;save();render();voiceStatus();}
 
 /* ---------- Start ---------- */
 function bootLines(){const n=S.tasks.filter(t=>!t.done).length;
@@ -1005,6 +1046,8 @@ function topicStart(text){const s=text.toLowerCase();
  if(/briefing|überblick|tagesplan|was steht/.test(s)){emblem('brief');SFX.brief();return;}
  if(/wie spät|uhrzeit|welcher tag|datum|welches datum/.test(s)){emblem('time');SFX.time();return;}
  if(/aufgabe|merk|erinner|todo|to-do|offen|erledigt|liste/.test(s)){emblem('task');SFX.soft();return;}
+ if(/\bbau|programmier|webseite|website|\bapp\b|spiel/.test(s)){emblem('build');SND.sonar();return;}
+ if(/internet|wlan|speedtest/.test(s)){emblem('chart');SND.sonar();return;}
  if(/timer|countdown|wie lange noch/.test(s)){emblem('timer');SFX.soft();return;}
  if(/münze|würfel|wuerfel|entscheid|zufall|auslosen/.test(s)){emblem(/würfel|wuerfel/.test(s)?'dice':'coin');SFX.soft();return;}
  if(/euro|dollar|franken|pfund|lira|umrechn|wechselkurs/.test(s)){emblem('money');SFX.soft();return;}
@@ -1021,7 +1064,7 @@ TOOLS.forEach(t=>{const f=TOOL_FX[t.name];if(f&&!t.fx){const r=t.run;t.fx=1;t.ru
 /* ---------- Neue Funktionen ---------- */
 const nf=(v,d=2)=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
 const ICN=(p)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-Object.assign(EMB,{timer:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+Object.assign(EMB,{build:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',timer:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r=".8" fill="currentColor"/><circle cx="15" cy="15" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
  wiki:'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',money:'<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h9"/>',chart:'<path d="M3 17l5-6 4 3 7-8M15 6h4v4"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',nav:'<path d="M12 2l7 19-7-4-7 4z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'});
 const SND={
@@ -1172,6 +1215,87 @@ async function analyzePhoto(file){unlock();hush();closeCard();const q=$('#q').va
 $('#camIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)analyzePhoto(f);});
 $('#scClose').onclick=()=>{hush();$('#scan').hidden=true;SFX.close();};
 $('#cardv').addEventListener('click',e=>{if(e.target.closest('[data-cclose]')){closeCard();return;}const d=e.target.closest('[data-cddel]');if(d){S.countdowns.splice(+d.dataset.cddel,1);save();SFX.del();showCountdowns();}});
+
+/* ---------- App- und Webseiten-Bauer ---------- */
+const PKEY='vela.proj';
+let PROJ=[];try{PROJ=JSON.parse(localStorage.getItem(PKEY))||[]}catch(e){}
+const saveProj=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROJ));return true}catch(e){toast('Speicher voll. Lösch alte Projekte unter Meine Projekte.');return false}};
+let bCur=null,bFront='bfA',bBusy=false,bPending=null,bLastPaint=0;
+function bShow(){$('#bld').hidden=false;$('#bfoot').hidden=true;$('#bedit').hidden=true;$('#bTestX').hidden=true;$('.bbar').hidden=false;}
+function paint(html,force){const now=performance.now();if(!force&&now-bLastPaint<650){bPending=html;return;}bLastPaint=now;bPending=null;
+ const back=bFront==='bfA'?'bfB':'bfA',bf=$('#'+back),ff=$('#'+bFront);
+ bf.onload=()=>{bf.classList.remove('off');ff.classList.add('off');bFront=back;if(bPending)setTimeout(()=>bPending&&paint(bPending),80);};bf.srcdoc=html;}
+function bStatus(t,p){$('#bStat').textContent=t;if(p!=null)$('#bProg').style.width=Math.round(p*100)+'%';}
+function cleanHtml(s){s=String(s||'').replace(/^[\s\S]*?```(?:html)?\s*/i,m=>/<!doctype|<html/i.test(m)?m.replace(/```(?:html)?/i,''):'');const i=s.search(/<!doctype html|<html/i);if(i>0)s=s.slice(i);s=s.replace(/```[\s\S]*$/,'');return s.trim();}
+async function streamClaude(system,user,onText,maxTokens){
+ if(S.key){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':S.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+   body:JSON.stringify({model:S.buildModel||'claude-haiku-5-5',max_tokens:maxTokens,stream:true,system,messages:[{role:'user',content:user}]})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?'Der API-Schlüssel stimmt nicht.':'Fehler von der KI: '+(j.error&&j.error.message||r.status));}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',acc='';
+  for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+   while((k=buf.indexOf('\n'))>=0){const line=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!line.startsWith('data:'))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+    if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.type==='text_delta'){acc+=ev.delta.text;onText(acc);}else if(ev.type==='error')throw new Error(ev.error&&ev.error.message||'Fehler beim Bauen');}}
+  return acc;}
+ if(sample){const r=await sample(system+'\n\n'+user,{cache:false,modelTier:'default',onText:({text})=>{if(text&&text!=='Thinking...')onText(text)}});return r&&r.text||'';}
+ throw new Error('Zum Bauen brauche ich meinen Kern. Trag unter System deinen API-Schlüssel ein.');}
+const BSYS=`Du bist ein erstklassiger Web-Entwickler und Designer. Du baust vollständige, sofort lauffähige Web-Apps und Webseiten als EINE einzige HTML-Datei.
+Regeln: Antworte ausschließlich mit dem HTML-Code von <!DOCTYPE html> bis </html>, ohne Erklärung und ohne Markdown. Mobile-first für iPhone (viewport-Meta, große Tippflächen, keine horizontale Scrollleiste), modernes, sauberes Design, Texte auf Deutsch, außer der Nutzer will es anders.
+Reihenfolge im Dokument: zuerst <style> im <head>, dann der sichtbare Inhalt, das <script> ganz am Ende, damit man beim Bauen sofort etwas sieht.
+Keine externen Bilder; nutze CSS, Verläufe, Emojis nur wenn gewünscht, oder Inline-SVG. Externe Skripte und Schriften nur von cdnjs.cloudflare.com, cdn.jsdelivr.net oder fonts.googleapis.com.
+localStorage immer in try/catch verwenden. Keine erfundenen echten Firmen, Personen oder Daten als Fakten ausgeben; Beispielinhalte klar als Beispiele gestalten. Alles muss wirklich funktionieren.`;
+async function build(o){if(bBusy)throw new Error('Ich baue gerade schon etwas.');bBusy=true;closeCard();const base=o.base||null;
+ const name=String(o.name||(base&&base.name)||'Neues Projekt').slice(0,40);bCur=base?{...base}:{id:Date.now(),name,desc:String(o.desc||''),html:'',created:Date.now()};
+ bShow();$('#bName').textContent=name;$('#bstart').hidden=false;$('#bscan').hidden=false;bStatus(base?'Plane die Änderung':'Plane das Projekt',.02);SFX.scan();coreFx={k:'radar',until:performance.now()+4000};
+ const user=base?`Hier ist die aktuelle Datei:\n\n${base.html}\n\nÄnderungswunsch des Nutzers: ${o.desc}\n\nGib die vollständige, geänderte Datei zurück.`:`Baue: ${o.desc}\nName des Projekts: ${name}`;
+ let phase='';const est=base?Math.max(4000,base.html.length):11000;
+ try{const raw=await streamClaude(BSYS,user,acc=>{const html=cleanHtml(acc);if(html.length<40)return;$('#bstart').hidden=true;
+   const p=/<script/i.test(html)?'Funktionen':/<body/i.test(html)?'Aufbau':/<style/i.test(html)?'Design':'Struktur';if(p!==phase){phase=p;if(sfxOk())tone(1568,actx.currentTime,.12,.02);}
+   bStatus(`Baut: ${phase} · ${Math.round(html.length/1024)} KB`,Math.min(.95,html.length/est));paint(html);},base?32000:16000);
+  const html=cleanHtml(raw);if(!/<html|<body|<div/i.test(html))throw new Error('Das Ergebnis war keine gültige Seite. Versuch es bitte noch einmal.');
+  bCur.html=html;bCur.updated=Date.now();if(!base)bCur.desc=String(o.desc||'');
+  const i=PROJ.findIndex(p=>p.id===bCur.id);if(i>=0)PROJ[i]=bCur;else PROJ.unshift(bCur);PROJ=PROJ.slice(0,40);const ok=saveProj();
+  paint(html,true);bStatus(ok?'Fertig und gespeichert':'Fertig',1);$('#bscan').hidden=true;$('#bfoot').hidden=false;SFX.done();emblem('done');
+  return {name:bCur.name,gespeichert:ok,groesse_kb:Math.round(html.length/1024)};}
+ catch(e){$('#bscan').hidden=true;$('#bstart').hidden=true;bStatus(e.message||'Bauen fehlgeschlagen',0);$('#bfoot').hidden=!bCur.html&&!base;if(base){bCur=base;paint(base.html,true);$('#bfoot').hidden=false;}SFX.err();throw e;}
+ finally{bBusy=false;}}
+function openProject(p){bCur=p;bShow();$('#bName').textContent=p.name;$('#bstart').hidden=true;$('#bscan').hidden=true;bStatus('Gespeichert am '+new Date(p.updated||p.created).toLocaleDateString('de-DE'),1);paint(p.html,true);$('#bfoot').hidden=false;SFX.open();}
+function showProjects(){openCard(cHead('Bauen','Meine Projekte')+(PROJ.length?PROJ.map((p,i)=>`<div class="prow"><div class="pi"><div class="pn">${esc(p.name)}</div><div class="pd">${esc(new Date(p.updated||p.created).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${Math.round(p.html.length/1024)} KB</div></div><button class="brk" data-popen="${i}">Öffnen</button><button data-pdel="${i}" aria-label="Löschen">${ICN('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`).join(''):'<div class="csub">Noch keine Projekte. Sag zum Beispiel: Bau mir eine Einkaufslisten-App in Dunkelblau.</div>'));}
+$('#cardv').addEventListener('click',e=>{const o=e.target.closest('[data-popen]');if(o){const p=PROJ[+o.dataset.popen];closeCard();if(p)openProject(p);return;}
+ const d=e.target.closest('[data-pdel]');if(d){PROJ.splice(+d.dataset.pdel,1);saveProj();SFX.del();showProjects();}});
+$('#bClose').onclick=()=>{if(bBusy){toast('Ich baue noch. Einen Moment.');return;}$('#bld').hidden=true;SFX.close();};
+$('#bTest').onclick=()=>{$('.bbar').hidden=true;$('#bfoot').hidden=true;$('#bedit').hidden=true;$('#bTestX').hidden=false;SFX.open();};
+$('#bTestX').onclick=()=>{$('.bbar').hidden=false;$('#bfoot').hidden=false;$('#bTestX').hidden=true;};
+$('#bEdit').onclick=()=>{const f=$('#bedit');f.hidden=!f.hidden;if(!f.hidden)setTimeout(()=>$('#beditIn').focus(),50);};
+$('#bedit').addEventListener('submit',async e=>{e.preventDefault();const v=$('#beditIn').value.trim();if(!v||!bCur)return;$('#beditIn').value='';$('#bedit').hidden=true;$('#bfoot').hidden=true;
+ try{await build({base:bCur,desc:v});}catch(err){toast(err.message);}});
+$('#bShare').onclick=async()=>{if(!bCur||!bCur.html)return;const file=new File([bCur.html],bCur.name.replace(/[^\w\- äöüÄÖÜß]/g,'')+'.html',{type:'text/html'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:bCur.name});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();}catch(e){toast('Teilen ist hier nicht möglich.');}};
+$('#bList').onclick=()=>{if(bBusy)return;$('#bld').hidden=true;showProjects();};
+/* ---------- Internet-Test (echte Messung über Cloudflare) ---------- */
+const SPD='https://speed.cloudflare.com';
+function gaugeSvg(v,max){const a0=-210,a1=30,f=Math.min(1,v/max),a=(a0+(a1-a0)*f)*Math.PI/180,R=86;const arcP=(x)=>{const t=(a0+(a1-a0)*x)*Math.PI/180;return [110+Math.cos(t)*R,110+Math.sin(t)*R]};
+ const [sx,sy]=arcP(0),[ex,ey]=arcP(1),[vx,vy]=arcP(f);const large=(a1-a0)*f>180?1:0;
+ return `<svg class="gauge" viewBox="0 0 220 170"><path d="M${sx} ${sy} A${R} ${R} 0 1 1 ${ex} ${ey}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/>${f>0?`<path d="M${sx} ${sy} A${R} ${R} 0 ${large} 1 ${vx} ${vy}" fill="none" stroke="rgb(${RGB})" stroke-width="10" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgb(${RGB}))"/>`:''}<line x1="110" y1="110" x2="${110+Math.cos(a)*64}" y2="${110+Math.sin(a)*64}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="110" r="6" fill="#fff"/><text x="110" y="150" text-anchor="middle" fill="#fff" font-size="26" font-family="Chakra Petch,monospace">${v.toFixed(v<10?1:0)}</text><text x="110" y="166" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="10" font-family="Chakra Petch,monospace">MBIT/S</text></svg>`;}
+async function speedTest(){needApp();emblem('chart');SND.sonar();coreFx={k:'radar',until:performance.now()+20000};
+ const draw=(st,v,p,d,u)=>{const body=cHead('Internet-Test',st)+`<div id="gWrap">${gaugeSvg(v,Math.max(100,v*1.2))}</div><div class="sprow"><div><b>${p!=null?Math.round(p):'–'}</b><small>Ping ms</small></div><div><b>${d!=null?d.toFixed(d<10?1:0):'–'}</b><small>Download</small></div><div><b>${u!=null?u.toFixed(u<10?1:0):'–'}</b><small>Upload</small></div></div><div class="cnote">Misst über Cloudflare. Verbraucht etwa 15 MB Daten.</div>`;
+  if($('#cardv').hidden)openCard(body);else $('#cardv').innerHTML=body;};
+ draw('Ping wird gemessen',0);const pings=[];
+ for(let i=0;i<6;i++){const t0=performance.now();const r=await fetch(`${SPD}/__down?bytes=0&t=${Math.random()}`,{cache:'no-store'});await r.arrayBuffer();pings.push(performance.now()-t0);}
+ pings.sort((a,b)=>a-b);const ping=pings[2];draw('Download wird gemessen',0,ping);
+ let dl=0;{const t0=performance.now();const r=await fetch(`${SPD}/__down?bytes=12000000&t=${Math.random()}`,{cache:'no-store'});if(!r.ok)throw new Error('Der Messdienst antwortet nicht.');const rd=r.body.getReader();let got=0,last=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;const dt=(performance.now()-t0)/1000;dl=got*8/dt/1e6;if(performance.now()-last>180){last=performance.now();draw('Download wird gemessen',dl,ping);}if(dt>9){try{rd.cancel()}catch(e){}break;}}}
+ draw('Upload wird gemessen',0,ping,dl);
+ let ul=0;{const size=3000000,data=new Uint8Array(size);crypto.getRandomValues(data.subarray(0,65536));const t0=performance.now();const r=await fetch(`${SPD}/__up`,{method:'POST',body:data});await r.text().catch(()=>{});ul=size*8/((performance.now()-t0)/1000)/1e6;}
+ const tips=[];if(ping>80)tips.push('Hohe Verzögerung: Geh näher an den Router oder starte ihn neu.');if(dl<10)tips.push('Langsamer Download: Prüfe, ob andere Geräte gerade viel laden, oder wechsle ins 5-GHz-WLAN.');if(ul<3)tips.push('Langsamer Upload: Videoanrufe und Uploads können ruckeln.');if(!tips.length)tips.push('Deine Verbindung ist gut. Hier gibt es nichts zu verbessern.');
+ const rating=dl>=100?'Sehr schnell':dl>=30?'Schnell':dl>=10?'Ausreichend':'Langsam';
+ draw(rating,dl,ping,dl,ul);$('#cardv').insertAdjacentHTML('beforeend',`<ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`);SFX.done();coreFx=null;
+ return {ping_ms:Math.round(ping),download_mbit:Math.round(dl*10)/10,upload_mbit:Math.round(ul*10)/10,bewertung:rating,tipps:tips};}
+TOOLS.push(
+ {name:'app_bauen',description:'Baut eine App, ein Spiel, ein Tool oder eine Webseite nach Beschreibung des Nutzers mit Live-Vorschau im Vollbild und speichert sie unter Meine Projekte. Auch zum Ändern eines bestehenden Projekts: dann projekt mit dem Namen angeben.',schema:{type:'object',properties:{beschreibung:{type:'string',description:'Möglichst genaue Beschreibung: Zweck, Funktionen, Aussehen, Farben'},name:{type:'string'},projekt:{type:'string',description:'Name eines bestehenden Projekts, das geändert werden soll'}},required:['beschreibung']},
+  run:async i=>{emblem('cam');const q=String(i.projekt||'').toLowerCase();const base=q?PROJ.find(p=>p.name.toLowerCase().includes(q)):null;return build({desc:i.beschreibung,name:i.name,base});}},
+ {name:'projekte_zeigen',description:'Zeigt die gespeicherten selbst gebauten Apps und Webseiten.',schema:{type:'object',properties:{}},run:()=>{showProjects();return PROJ.map(p=>p.name);}},
+ {name:'internet_pruefen',description:'Misst die echte Internetgeschwindigkeit des Geräts (Ping, Download, Upload) mit Tacho-Anzeige und gibt Tipps.',schema:{type:'object',properties:{}},run:async()=>speedTest()});
 
 /* ---------- Hintergrund ---------- */
 const BGS={tiefsee:['Tiefsee','radial-gradient(120% 70% at 50% 42%,#0a1a24 0,#03070a 70%)'],
@@ -1327,7 +1451,7 @@ if(!S.onboarded){$('#boot').hidden=true;$('#onb').hidden=false;$('#app').classLi
 else if(!S.loggedIn||isLocked())showLogin();
 
 /* ---------- Updates (echt: Versionsdatei auf dem Server) ---------- */
-const APP_VERSION='1.3.3';
+const APP_VERSION='1.4.0';
 const UPD_FILES=['./','index.html','manifest.json','apple-touch-icon.png','icon-192.png','icon-512.png'];
 let updRemote=null,updChecked=0,updBusy=false;var updActive=false;
 const vNewer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);}return false;};
